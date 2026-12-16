@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>巴塞罗那 4 晚 + 罗马 4 晚完整实操手册 · 门票/餐厅/酒店/DIY西签</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --line: #E7E0D5;
+      --bcn: #C2410C;
+      --bcn-soft: #FFF1EB;
+      --rom: #8A6A2F;
+      --rom-soft: #FBF6EA;
+      --ok: #15803D;
+      --ok-soft: #ECFDF5;
+      --warn: #B91C1C;
+      --warn-soft: #FEF2F2;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(28, 25, 23, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+    }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      overflow-x: clip;
+    }
+    a { color: var(--bcn); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Hero */
+    .hero {
+      padding: 24px 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FFFDF9 0%, var(--bg) 100%);
+    }
+    .top-links {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--ink); font-size: 13px; font-weight: 600;
+    }
+    .back-pill:hover { border-color: var(--ink); text-decoration: none; }
+    .kicker {
+      font-size: 12px; font-weight: 700; color: var(--bcn);
+      background: var(--bcn-soft); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(194, 65, 12, 0.2);
+    }
+    h1 { margin: 6px 0 10px; font-size: clamp(22px, 3vw, 32px); line-height: 1.25; }
+    .hero-note {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--bcn);
+      border-radius: 10px; padding: 12px 15px; font-size: 14px; color: #292524;
+    }
+
+    /* Quick Stats */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px;
+    }
+    .kpi {
+      display: block; color: inherit; text-decoration: none; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .kpi:hover {
+      border-color: var(--ink); transform: translateY(-1px); text-decoration: none;
+    }
+    .kpi small { display: block; font-size: 11.5px; color: var(--muted); }
+    .kpi b { display: block; font-size: 15px; margin-top: 2px; color: var(--ink); }
+
+    /* Jump Nav */
+    .toc-bar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+    }
+    .toc-links {
+      display: flex; flex-wrap: wrap; gap: 7px;
+    }
+    .toc-links a {
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+    }
+    .toc-links a:hover { color: var(--ink); border-color: var(--ink); text-decoration: none; }
+    .toc-links a.active {
+      background: var(--ink); color: #fff; border-color: var(--ink);
+    }
+
+    /* Sections */
+    main { padding: 18px 0 48px; display: grid; gap: 22px; }
+    .section {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px 22px; box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+    }
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .sec-head h2 { margin: 0; font-size: 20px; }
+    .sec-head span { font-size: 12.5px; color: var(--muted); }
+    h3 { margin: 18px 0 8px; font-size: 16px; color: var(--ink); }
+
+    .callout {
+      padding: 11px 14px; border-radius: 10px; font-size: 13.5px; margin: 10px 0 14px;
+      border: 1px solid var(--line); background: var(--surface-soft);
+    }
+    .callout.warn { background: var(--warn-soft); border-color: rgba(185, 28, 28, 0.25); color: #7F1D1D; }
+    .callout.ok { background: var(--ok-soft); border-color: rgba(21, 128, 61, 0.25); color: #14532D; }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+    th, td {
+      padding: 10px 11px; text-align: left; vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+    th {
+      background: var(--surface-soft); font-weight: 700; color: var(--ink); font-size: 12.5px;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11.5px; font-weight: 700;
+    }
+    .badge.bcn { background: var(--bcn-soft); color: var(--bcn); }
+    .badge.rom { background: var(--rom-soft); color: var(--rom); }
+    .badge.star { background: var(--ok-soft); color: var(--ok); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; background: var(--surface-soft); padding: 2px 5px; border-radius: 4px;
+      word-break: break-all;
+    }
+    a.site-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; background: var(--surface-soft); padding: 2px 6px; border-radius: 4px;
+      word-break: break-all; display: inline-block; color: var(--bcn);
+    }
+    a.site-link:hover { text-decoration: underline; }
+
+    /* Two-column cards */
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+    .mini-card {
+      background: #FCFBF9; border: 1px solid var(--line); border-radius: 11px; padding: 14px 16px;
+    }
+    .mini-card h4 { margin: 0 0 8px; font-size: 15px; }
+    .mini-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #3F3A36; display: grid; gap: 5px; }
+
+    /* Interactive Checklist */
+    .checklist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .checklist li label {
+      display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 10px; background: #FCFBF9;
+      cursor: pointer; font-size: 13.5px;
+    }
+    .checklist input[type="checkbox"] {
+      width: 17px; height: 17px; margin-top: 3px; accent-color: var(--bcn); flex-shrink: 0;
+    }
+    .checklist li.done label { opacity: 0.62; text-decoration: line-through; }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 0 12px; }
+      .kpi-grid, .two-col { grid-template-columns: 1fr; }
+      .toc-bar { position: static; }
+      .toc-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+      .toc-links a { text-align: center; font-size: 12px; padding: 7px 6px; }
+      .section { padding: 15px 14px; }
+      table { font-size: 12.5px; min-width: 560px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="top-links">
+      <a class="back-pill" href="./index.html">← 返回线路 A vs B 决策台（地图/图鉴/好差评）</a>
+      <span class="kicker">2026-12-16 双 AI 交叉核查版 · 未锁价</span>
+    </div>
+    <h1>巴塞罗那 4 晚 + 罗马 4 晚完整实操手册</h1>
+    <div class="hero-note">
+      <strong>锁死口径：</strong>2027-03-26（周五）晚下班后起飞 → 03-27 抵巴塞罗那（4 晚）→ 03-31 飞罗马（4 晚）→ 04-04（周日）20:00 罗马起飞 → 04-05 落地回国（04-06 早 09:00 正常上班）。2 人同行，每人仅背 7kg 随身背包（≤50×35×20cm）。
+    </div>
+    <div class="kpi-grid">
+      <a class="kpi" href="#flights"><small>国际机票首选盯价</small><b>土航广州 ¥14,160 / 2人</b></a>
+      <a class="kpi" href="#flights"><small>内陆航段首选</small><b>ITA 意航（含 8kg 随身包）</b></a>
+      <a class="kpi" href="#visa"><small>广州申根签归属</small><b>西班牙 BLS（4+4 巴萨首入）</b></a>
+      <a class="kpi" href="#hotels"><small>2 人 8 晚机+酒+内陆估算</small><b>约 ¥2.35 万–¥2.85 万</b></a>
+    </div>
+  </div>
+</header>
+
+<nav class="toc-bar" aria-label="手册目录">
+  <div class="wrap">
+    <div class="toc-links">
+      <a href="#flights">1. 航班与行李</a>
+      <a href="#tickets">2. 官网门票与日历</a>
+      <a href="#restaurants">3. Google Maps 餐厅</a>
+      <a href="#hotels">4. 安全区酒店与城市税</a>
+      <a href="#itinerary">5. 8 晚逐日与机位</a>
+      <a href="#packing">6. 穿搭与 7kg 清单</a>
+      <a href="#visa">7. DIY 广州西签避雷</a>
+      <a href="#tips">8. 退税与防盗清单</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1. 航班 -->
+  <section class="section" id="flights">
+    <div class="sec-head">
+      <h2>1. 国际与欧陆机票盯价标准</h2>
+      <span>花 ¥684/人 换回 4/5 傍晚回广州</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>航段</th><th>首选推荐</th><th>备选基准</th><th>关键省心理由与行李红线</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>国际开口</strong><br>（巴萨进 / 罗马出）</td>
+            <td><strong>土耳其航空 广州往返（参考 ¥14,160/2人）</strong><br>去：<code>3/26 23:15</code> 广州 → IST → <code>3/27 10:55</code> 巴萨（18h40）<br>回：<code>4/4 20:00</code> 罗马 → IST → <strong><code>4/5 16:50</code> 广州</strong>（14h50）</td>
+            <td>阿联酋 深圳往返（参考 ¥12,792/2人）<br>去：<code>3/27 00:45</code> 深圳 → DXB → <code>12:50</code> 巴萨（19h05）<br>回：<code>4/4 22:10</code> 罗马 → DXB → <code>4/5 22:40</code> 深圳（18h30）</td>
+            <td>土航仅贵 ¥684/人，换来<strong>少飞 4 小时、早到巴萨 2 小时、4/5 16:50 落地广州</strong>回南沙吃晚饭睡饱（阿联酋深圳 22:40 落地回到家已过零点）。土航手提限 <strong>8kg（55×40×23cm）</strong>+小包 4kg；阿联酋限 <strong>1 件 7kg（55×38×22cm）</strong>不可外加第 2 个大包。</td>
+          </tr>
+          <tr>
+            <td><strong>欧陆内陆</strong><br>（3/31 BCN → FCO）</td>
+            <td><strong>ITA Airways（意大利航空）含包票</strong><br>目标 2 人 €150–220，门到门约 4.5–5 小时</td>
+            <td>easyJet（上限 25cm 较宽容）</td>
+            <td><strong>避开 Vueling / Ryanair</strong>：免费件仅限塞座底小包（40×30×20cm），常规 7kg 背包未买头顶大包登机口罚 €60–140/件；ITA 标准经济舱直接含 <strong>8kg（55×35×25cm）</strong>。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2. 门票 -->
+  <section class="section" id="tickets">
+    <div class="sec-head">
+      <h2>2. 景点唯一官网、原价与抢票日历</h2>
+      <span>拒绝 Google 前排加价 2–3 倍代理</span>
+    </div>
+    <div class="callout warn">
+      <strong>实名制铁律：</strong>下列实名票（圣家堂、奎尔、斗兽场、圣彼得、万神殿）<strong>必须严格按护照拼音填写</strong>，入园带护照或清晰拍照件。除梵蒂冈外均为 2026 现行官方价，放票前于官网再核一次。
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>景点</th><th>唯一官网路径</th><th>参考成人价</th><th>放票时间与规则</th><th>避坑点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>圣家堂（基础内场）</strong></td><td><a class="site-link" href="https://sagradafamilia.org/en/sagrada-familia-ticket" target="_blank" rel="noopener noreferrer">sagradafamilia.org/en/sagrada-familia-ticket</a></td><td><strong>€26</strong></td><td>提前约 <strong>2 个月</strong>，实名定时</td><td>只认官网 / Clorian；必看下午彩窗光影</td></tr>
+          <tr><td><strong>圣家堂（含登塔）</strong></td><td><a class="site-link" href="https://sagradafamilia.org/en/sagrada-familia-and-tower" target="_blank" rel="noopener noreferrer">sagradafamilia.org/en/sagrada-familia-and-tower</a></td><td><strong>€36</strong>（€40 导览）</td><td>提前约 <strong>2 个月</strong>，塔票先罄</td><td>登塔评价两极且需步行下楼，体力有限可省</td></tr>
+          <tr><td><strong>奎尔公园</strong></td><td><a class="site-link" href="https://parkguell.barcelona" target="_blank" rel="noopener noreferrer">parkguell.barcelona</a></td><td><strong>€18</strong></td><td>最多提前 <strong>3 个月</strong>，30 分钟入场窗</td><td>中午极挤暴晒，<strong>只抢 09:30 前早场</strong></td></tr>
+          <tr><td><strong>巴特罗之家</strong></td><td><a class="site-link" href="https://www.casabatllo.es" target="_blank" rel="noopener noreferrer">casabatllo.es</a></td><td>Blue €29起<br><strong>Silver €34起（约€40）</strong></td><td>浮动价，提前锁定更省</td><td>Blue 不含龙脊屋顶！二选一进这栋买 <strong>Silver</strong></td></tr>
+          <tr><td><strong>米拉之家（可选）</strong></td><td><a class="site-link" href="https://www.lapedrera.com" target="_blank" rel="noopener noreferrer">lapedrera.com</a></td><td>Essential €29起</td><td>定时不可退（+€1.90 改一次）</td><td>高迪住宅只进一栋就选巴特罗，米拉拍外景</td></tr>
+          <tr><td><strong>斗兽场（普通票）</strong></td><td><a class="site-link" href="https://ticketing.colosseo.it" target="_blank" rel="noopener noreferrer">ticketing.colosseo.it</a></td><td><strong>€18</strong></td><td>参观日前 <strong>30 天</strong>，实名</td><td>含古罗马广场，不含竞技场地板/地下层</td></tr>
+          <tr><td><strong>斗兽场（Arena 地板）</strong></td><td><a class="site-link" href="https://ticketing.colosseo.it" target="_blank" rel="noopener noreferrer">ticketing.colosseo.it</a></td><td><strong>€24</strong></td><td>参观日前 <strong>7 天</strong>，实名</td><td>独立快通道好拍，比地下层好抢</td></tr>
+          <tr><td><strong>斗兽场（地下层+Arena）</strong></td><td><a class="site-link" href="https://ticketing.colosseo.it" target="_blank" rel="noopener noreferrer">ticketing.colosseo.it</a></td><td><strong>€24</strong></td><td>参观日前 <strong>30 天</strong>，极难抢</td><td>核对票面 <em>Full Experience Underground</em>；避开 4/4 免费周日</td></tr>
+          <tr><td><strong>梵蒂冈博物馆+西斯廷</strong></td><td><a class="site-link" href="https://tickets.museivaticani.va" target="_blank" rel="noopener noreferrer">tickets.museivaticani.va</a></td><td><strong>2027 线上 €27</strong></td><td>提前约 <strong>60 天</strong>可见</td><td>西斯廷已含不另买；3/28–29 复活节闭馆，我们 4/2 去</td></tr>
+          <tr><td><strong>圣彼得登穹顶</strong></td><td><a class="site-link" href="https://booking.basilicasanpietro.va" target="_blank" rel="noopener noreferrer">booking.basilicasanpietro.va</a></td><td><strong>楼梯 €17 / 电梯 €22</strong></td><td>实名不可退改</td><td>大教堂免费进（07:30 去少排队）；€7 仅是导览不含登顶</td></tr>
+          <tr><td><strong>万神殿</strong></td><td><a class="site-link" href="https://direzionemuseiroma.cultura.gov.it/en/pantheon/" target="_blank" rel="noopener noreferrer">direzionemuseiroma.cultura.gov.it/en/pantheon/</a></td><td><strong>€7</strong></td><td>按月放票，实名</td><td>别进错 <code>pantheonroma.com</code>（代理高价套票）</td></tr>
+          <tr><td><strong>特雷维许愿池（池边）</strong></td><td><a class="site-link" href="https://fontanaditrevi.roma.it" target="_blank" rel="noopener noreferrer">fontanaditrevi.roma.it</a> / 现场刷卡机</td><td><strong>€2（早9前/晚10后免费）</strong></td><td>周二–日 09:00–22:00｜周一/五 11:30–22:00 收费</td><td>站上方广场看全免费；下池边近拍白天收 €2，<strong>晚上 22:00 后去免票又人少</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout ok">
+      <strong>抢票时间轴：</strong><strong>12 月底–1 月初</strong>出签/定档后抢奎尔早场 → <strong>1 月底</strong>抢圣家堂（3/28 下午场）+ 梵蒂冈（4/2 早场）+ 巴特罗 Silver → <strong>2 月中旬后</strong>抢万神殿（4/3）→ <strong>3 月 2 日</strong>抢斗兽场（4/1）→ <strong>3 月 25 日</strong>备选捡漏 Arena。
+    </div>
+  </section>
+
+  <!-- 3. 餐厅 -->
+  <section class="section" id="restaurants">
+    <div class="sec-head">
+      <h2>3. 反小红书照骗 · Google Maps 严选餐厅</h2>
+      <span>硬筛 ≥4.4★ 且 ≥500–800 评（2026-11/12 聚合快照，行前复核最新差评）</span>
+    </div>
+    <div class="callout">
+      <strong>避雷原则：</strong>排除兰布拉大道图片菜单拉客店，以及罗马热门但仅约 4.3★ 且排队耗时的 Da Enzo。每城只提前订 2 顿正餐，其余随逛错峰吃最不捆死行程。
+    </div>
+
+    <h3>西班牙 · 巴塞罗那（6 家）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>店名</th><th>区域</th><th>聚合评分 / 评论量</th><th>必点招牌</th><th>人均</th><th>订座与错峰策略</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Bar Cañete</strong> <span class="badge star">必订</span></td><td>Raval 边缘 / Liceu 旁</td><td><strong>4.6★ / ~8,551</strong></td><td>炸鱿鱼三明治、烤章鱼、龙虾饭</td><td>€45–70</td><td><strong>官网提前数周订位</strong>；吃完顺大路回 Eixample</td></tr>
+          <tr><td><strong>7 Portes</strong> <span class="badge star">必订</span></td><td>老港 Port Vell</td><td><strong>4.4★ / ~25,264</strong></td><td>去壳海鲜饭、墨鱼汁海鲜饭</td><td>€35–50</td><td>百年老店，<strong>官网提前订座</strong>，2 人点 1 份饭即可</td></tr>
+          <tr><td><strong>El Xampanyet</strong></td><td>El Born 老区</td><td><strong>4.7★ / ~6,612</strong></td><td>起泡酒 Cava、醋渍凤尾鱼、罐头海鲜</td><td>€20–30</td><td>不订座，<strong>开门前 15 分钟到</strong>排第一波</td></tr>
+          <tr><td><strong>Cervecería Catalana</strong></td><td>Eixample 扩展区</td><td><strong>4.4–4.5★ / 2.1万+</strong></td><td>鹅肝牛柳、煎竹蛏、辣土豆 Bravas</td><td>€20–30</td><td>不订座，<strong>15:30–18:00 错峰去</strong>免排长队</td></tr>
+          <tr><td><strong>La Flauta</strong></td><td>Eixample 扩展区</td><td><strong>4.5★ / ~4,711</strong></td><td>鹅肝牛柳、烤章鱼、焦糖吐司</td><td>€20–30</td><td>不订座直接去（避开网上假代订），与上家二选一</td></tr>
+          <tr><td><strong>La Pepita</strong></td><td>Gràcia 街区</td><td><strong>4.5★ / ~8,200</strong></td><td>Pepita 招牌三明治、脆皮五花肉</td><td>€18–28</td><td>不订座，19:00 前到，从米拉之家步行可达</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>意大利 · 罗马（6 家）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>店名</th><th>区域</th><th>聚合评分 / 评论量</th><th>必点招牌</th><th>人均</th><th>订座与避坑策略</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Armando al Pantheon</strong> <span class="badge star">必订</span></td><td>万神殿旁</td><td><strong>4.4★ / ~2,207</strong></td><td>培根蛋酱面 Carbonara、炖牛尾</td><td>€30–45</td><td><strong>ResDiary 提前 30 天抢座</strong>；<strong>周六晚与周日关门</strong></td></tr>
+          <tr><td><strong>Colline Emiliane</strong></td><td>Barberini 附近</td><td><strong>4.6★ / ~1,755</strong></td><td>手工肉饺 Tortellini、蛋黄宽面</td><td>€35–55</td><td>手打意面口碑极稳，提前几天电话订座</td></tr>
+          <tr><td><strong>Trattoria Monti</strong></td><td>Esquilino 区</td><td><strong>4.5★ / ~1,200</strong></td><td>流心蛋黄 Tortello、炖兔肉</td><td>€45–60</td><td>提前几天电话订座；<strong>周日晚与周一休业</strong></td></tr>
+          <tr><td><strong>Trattoria Al Gran Sasso</strong></td><td>人民广场南侧</td><td><strong>4.5★ / ~1,400</strong></td><td>Carbonara、培根芝士面 Gricia</td><td>€25–40</td><td>本土回头客多、性价比高，官网或电话订位</td></tr>
+          <tr><td><strong>Trattoria Vecchia Roma</strong></td><td>Esquilino 区</td><td><strong>4.5★ / ~14,900</strong></td><td>奶酪轮火焰意面、Carbonara</td><td>€30–45</td><td>必须提前订座，周日关门；<strong>只吃饭不住周边暗巷</strong></td></tr>
+          <tr><td><strong>Antico Forno Roscioli</strong></td><td>鲜花广场旁</td><td><strong>4.5★ / ~7,919</strong></td><td>罗马白披萨、炸饭团 Supplì</td><td>€5–15</td><td><strong>不订座，只当早餐或逛街轻食</strong>，避正午人潮</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 酒店 -->
+  <section class="section" id="hotels">
+    <div class="sec-head">
+      <h2>4. 安全区酒店推荐与城市税</h2>
+      <span>2026-12-16 Agoda 同日期样本 · 办签务必选官网/平台免费取消房</span>
+    </div>
+    <div class="callout warn">
+      <strong>治安与办签双红线：</strong>① 巴萨严避 Raval 与兰布拉南段；罗马严避 Termini 站南/东暗巷。② 下表低价样本多为不可退；<strong>申根送签必须订「支持免费取消 + 到店付款 + 取消日覆盖出签后 + 订单含两人全名」</strong>的房型。<em>（12-16 官网实查同步：<code>ibis Styles Barcelona Centre</code> Accor 官网复活节档“免费取消”筛选置灰，办签阶段须在 Eixample 另找可退房源拿确认单，出签后再看不可退低价。）</em>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>城市 / 安全区</th><th>酒店推荐（按优先级）</th><th>通勤位置</th><th>样本每晚 / 4 晚</th><th>平台分</th><th>现场另付城市税（备现金）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge bcn">巴萨 · Eixample</span></td><td><strong>1. ibis Styles Barcelona Centre</strong></td><td>Verdaguer 地铁 3–6 分，步行圣家堂 12 分</td><td><strong>¥1,257 / ¥5,026</strong></td><td><strong>8.7</strong></td><td rowspan="3">1–3 星约 <strong>€7.70/人/晚</strong><br>4 星约 <strong>€9.24/人/晚</strong><br>（2 人 4 晚备 <strong>€62–74</strong>）</td></tr>
+          <tr><td><span class="badge bcn">巴萨 · Eixample</span></td><td><strong>2. H10 Casanova</strong></td><td>Universitat 地铁 3 分，步行格拉西亚 10 分</td><td>¥1,481 / ¥5,924</td><td><strong>8.7</strong></td></tr>
+          <tr><td><span class="badge bcn">巴萨 · Eixample</span></td><td><strong>3. NH Barcelona Eixample</strong></td><td>Urgell 地铁 5 分，步行巴特罗 15 分</td><td>¥972 / ¥3,889</td><td>7.9</td></tr>
+          <tr><td><span class="badge rom">罗马 · 中心/Monti</span></td><td><strong>1. Ruby Giulia Hotel Rome</strong></td><td>Repubblica/中心区，走去许愿池/斗兽场 15–20 分</td><td><strong>¥1,414 / ¥5,657</strong></td><td><strong>8.8</strong></td><td rowspan="3">3 星 <strong>€6.00/人/晚</strong><br>4 星 <strong>€7.50/人/晚</strong><br>（2 人 4 晚备 <strong>€48–60</strong>）</td></tr>
+          <tr><td><span class="badge rom">罗马 · Monti</span></td><td><strong>2. Hotel Virgilio</strong></td><td>Monti 安全老街区，Repubblica 地铁 5 分</td><td>¥1,419 / ¥5,676</td><td><strong>9.0</strong></td></tr>
+          <tr><td><span class="badge rom">罗马 · Prati</span></td><td><strong>3. Boutique Hotel Piedra</strong></td><td>梵蒂冈旁治安极佳，步行圣彼得 10–15 分</td><td>¥1,480 / ¥5,918</td><td><strong>9.0</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 逐日与机位 -->
+  <section class="section" id="itinerary">
+    <div class="sec-head">
+      <h2>5. 8 晚逐日精准路线 + 最佳拍照机位</h2>
+      <span>已错开 3/28–29 市场闭馆、梵蒂冈闭馆与 4/4 免费周日</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>日期</th><th>主线安排</th><th>当日出片机位与最佳光线</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>3/27（六）</strong><br>巴塞罗那 ①</td><td><strong>10:55</strong> 抵 BCN → Aerobús 进城放包 → 格拉西亚外观米拉/巴特罗 → <strong>波盖利亚市场（周六开！）</strong>+ 哥特区 → 海滩散步</td><td>哥特区叹息桥仰拍；小巴塞罗那海滩日落（约 19:10）</td></tr>
+          <tr><td><strong>3/28（日）</strong><br>巴塞罗那 ②</td><td><strong>09:30 早场奎尔公园</strong> → 午休 → <strong>16:30–17:30 圣家堂内场</strong>（今日凌晨切夏令时，20:15 才天黑）→ Tapas</td><td>奎尔马赛克长椅早场顺光；<strong>圣家堂西彩窗 16:30–18:30 光柱封神</strong></td></tr>
+          <tr><td><strong>3/29（一）</strong><br>巴塞罗那 ③</td><td><strong>巴特罗 Silver 早场</strong>（含屋顶）→ 下午蒙锥克山海港落日 → 晚吃 <strong>7 Portes 海鲜饭</strong>（今日商场与毕加索馆闭馆，正好不安排）</td><td>巴特罗之家立面与龙脊屋顶；若顺路圣家堂诞生立面 09:00–10:30 顺光</td></tr>
+          <tr><td><strong>3/30（二）</strong><br>巴塞罗那 ④</td><td>上午逛 Born 老巷 + <strong>El Xampanyet</strong> → <strong>15:30–17:00 Bunkers 山顶全景（注意 17:30 准时关门清场！）</strong>→ <strong>Bar Cañete</strong> 收官晚餐</td><td>Bunkers del Carmel 15:30–17:00 斜阳光线俯瞰全城（勿等到日落被保安清出）</td></tr>
+          <tr><td><strong>3/31（三）</strong><br>巴萨 → 罗马 ①</td><td>上午 <strong>ITA 飞罗马</strong>（门到门 4.5–5h）→ 入住 → 傍晚纳沃纳广场 → 万神殿外观 → 许愿池夜景（22:00 后下池免 €2）</td><td>纳沃纳广场蓝调喷泉；<strong>许愿池 22:00 后夜景</strong>免票且人少水蓝</td></tr>
+          <tr><td><strong>4/01（四）</strong><br>罗马 ②</td><td><strong>09:00 斗兽场早场 + 古罗马广场</strong>（3.5–4.5h）→ Monti 午餐 → 傍晚街口拍斗兽场夕阳</td><td><strong>Via Nicola Salvi 坡道护栏</strong>金色夕阳拍斗兽场全景（免门票）</td></tr>
+          <tr><td><strong>4/02（五）</strong><br>罗马 ③</td><td><strong>09:00 梵蒂冈博物馆早场</strong>（3.5–4h）→ Prati 午餐 → 圣天使桥落日 → 晚吃 <strong>Armando al Pantheon</strong></td><td><strong>圣天使桥 + 圣彼得穹顶日落蓝调</strong>（日落后 20 分钟倒影绝美）</td></tr>
+          <tr><td><strong>4/03（六）</strong><br>罗马 ④</td><td><strong>07:30 圣彼得大教堂+登穹顶</strong> → 上午入内参观<strong>万神殿</strong> → 西班牙阶梯 → <strong>Pincio 露台日落</strong></td><td>西班牙阶梯 / 许愿池 08:00 前清场；<strong>Pincio 观景台</strong>俯瞰全城夕阳</td></tr>
+          <tr><td><strong>4/04（日）</strong><br>罗马 → 广州</td><td><strong>避开 4/4 免费周日长队</strong>：睡懒觉 → <strong>特拉斯提弗列</strong>老巷漫步吃意面与 Gelato → <strong>16:30 前出发 FCO</strong>（留足 3h 退税 + 20:00 返广州，4/5 16:50 落地）</td><td>特拉斯提弗列暖黄石巷上午顺光（松弛收尾）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. 穿搭与打包 -->
+  <section class="section" id="packing">
+    <div class="sec-head">
+      <h2>6. 3 月底穿搭与 7kg 背包精准清单</h2>
+      <span>应对 10–18℃ 温差、罗马 43% 阵雨、日行 2 万步与教堂着装</span>
+    </div>
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>穿衣公式与教堂硬着装</h4>
+        <ul>
+          <li><strong>三层洋葱穿法：</strong>美利奴/速干长袖打底 + 薄针织或抓绒开衫 + 防风防雨轻量外套（早晚 10℃ 保暖，午间 18℃ 脱掉塞包）。</li>
+          <li><strong>鞋裤生死线：</strong>老城全是大块凸起石板路，<strong>只穿一双已磨合好的防滑减震运动鞋</strong>（禁新鞋/硬底皮鞋/高跟鞋）；长裤为主（牛仔最多 1 条）。</li>
+          <li><strong>教堂着装红线：</strong>圣彼得与圣家堂必须<strong>遮肩、过膝</strong>——男士直接长裤，女士穿及膝裙或长裤 + 包里常备一条轻薄披肩。</li>
+          <li><strong>出片配色：</strong>米白、燕麦、卡其、藏蓝、橄榄绿，在圣家堂彩窗和罗马暖黄石墙前极耐看。</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>每人 7kg 背包清单（估重 4.8–6.7kg）</h4>
+        <ul>
+          <li><strong>身上穿 1 套：</strong>打底 + 中层 + 外套 + 长裤 + 运动鞋。</li>
+          <li><strong>包内衣物：</strong>长袖 1、短袖 1、备用薄睡衣 1、下装 1、内衣袜 3 套（住满 4 晚快干洗 1 次）。</li>
+          <li><strong>装备与洗护：</strong>小瓶分装洗护 + 防晒润唇膏；欧标双圆孔转换头 + ≤20000mAh 充电宝；2 人共用 1 把折叠晴雨伞。</li>
+          <li><strong>防盗小包：</strong>轻便贴身斜挎包（平时装护照手机，若搭阿联酋限制 1 件随身时，登机前塞进主包内）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. DIY 西班牙申根签 -->
+  <section class="section" id="visa">
+    <div class="sec-head">
+      <h2>7. 广州 DIY 西班牙申根签（BLS）避雷手册</h2>
+      <span>自己办约 ¥781/人（拒花几百块找代办出假机酒单）</span>
+    </div>
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>广州中心官方实查信息</h4>
+        <ul>
+          <li><strong>官网：</strong><a class="site-link" href="https://web.blscn.cn/guangzhou/chinese/" target="_blank" rel="noopener noreferrer">web.blscn.cn/guangzhou/chinese/</a></li>
+          <li><strong>地址：</strong>天河区华强路 3 号富力盈力大厦北塔 4 层 3A12（周一至周五 08:00–15:00）</li>
+          <li><strong>领区：</strong>广东、福建、海南、湖南、广西（跨省需有效居住证原件+复印件）</li>
+          <li><strong>参考费：</strong>签证费约 ¥670 + BLS 服务费 ¥111 现金/人，<strong>2 人约 ¥1,562</strong>（拒绝高价 VIP 等非强制附加服务）</li>
+          <li><strong>排期：</strong>最早提前 6 个月，建议 <strong>2027-01 抢号、2 月春节前后递签</strong>（常规约 15 个自然日）</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>8 条致命拒签 / 退件雷点（必读）</h4>
+        <ul>
+          <li><strong>4+4 晚数写错 1 晚直接翻车：</strong>绝不能把罗马写成 5 晚，否则不归西班牙管当场拒收。</li>
+          <li><strong>审理期手滑取消免费房：</strong>一查变成 Cancelled 直接判虚假行程拒签！务必贴签到手再改。</li>
+          <li><strong>流水突击存入：</strong>送签前 1–2 周大额转入且无来源说明直接判无效（建议提前保持自然余额 ¥3–5 万/人）。</li>
+          <li><strong>电调无人接或薪资对不上：</strong>在职证明留能打通的座机/HR 手机，月薪须与工资流水吻合，营业执照盖公章。</li>
+          <li><strong>保险少 1 天或保额不足：</strong>必须 ≥3 万欧含医疗送返，建议买 <strong>3/26–4/6</strong> 覆盖时差。</li>
+          <li><strong>漏签第 37 项 / 漏填广州特有表：</strong>广州须西中文表且第 37 项+末尾双签名，另附每人一份 <strong>Statement + Questionnaire</strong>。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>行前 & 办签一键勾选项（支持手机本地记录进度）</h3>
+    <ul class="checklist" id="todoList">
+      <li><label><input type="checkbox" data-k="t1"><span><strong>现在起：</strong>确认两人护照有效期（离 2027-04-05 后仍足 3 个月以上且有 2 页空白）、工资卡保持正常结余不突击转账。</span></label></li>
+      <li><label><input type="checkbox" data-k="t2"><span><strong>2026-12 月底：</strong>上 <a class="site-link" href="https://web.blscn.cn/guangzhou/chinese/" target="_blank" rel="noopener noreferrer">web.blscn.cn/guangzhou/chinese/</a> 注册账号刷 1 月份预约号；同步把 3/27–3/31 + 3/31–4/4 可免费取消酒店（含两人拼音姓名）先锁好。</span></label></li>
+      <li><label><input type="checkbox" data-k="t3"><span><strong>2027-01 月底前：</strong>盯土航广州往返 ≤¥14,500 档（最好可退改或等出签后锁）+ 抢奎尔早场、圣家堂（3/28 下午）、梵蒂冈（4/2 早场）、巴特罗 Silver。</span></label></li>
+      <li><label><input type="checkbox" data-k="t4"><span><strong>2027-02 月春节前后：</strong>带齐 10 项材料（含近 6 月盖章流水、盖章营业执照、在职证明、3/26–4/6 申根险、Statement+Questionnaire）赴广州递签录指纹。</span></label></li>
+      <li><label><input type="checkbox" data-k="t5"><span><strong>2027-02 中旬 & 03-02：</strong>抢万神殿（2 月中后）与斗兽场（3/2 准时抢 4/1 场）；订好 Bar Cañete、7 Portes、Armando al Pantheon（3/2 抢 4/2 桌位）。</span></label></li>
+    </ul>
+  </section>
+
+  <!-- 8. 实战保命细节 -->
+  <section class="section" id="tips">
+    <div class="sec-head">
+      <h2>8. 退税、防盗与现金实操（新手必看）</h2>
+      <span>7kg 不托运背包客专门注意事项</span>
+    </div>
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>在巴萨购物如何去罗马 FCO 退税？</h4>
+        <ul>
+          <li>西班牙无最低消费额门槛（记住索要 <strong>DIVA 电子退税单</strong>），意大利单张发票需 <strong>&gt;€70</strong>。</li>
+          <li><strong>因为全部随身携带、没有托运行李：</strong>4/4 提前 <strong>3 小时</strong>到罗马 FCO 机场，先线上值机拿登机牌 → <strong>直接过安检和出境边检进入 E 登机区（禁区内 / Airside）</strong>。</li>
+          <li>在禁区内找 <strong>Customs（Dogana）海关柜台</strong>出示护照、登机牌、退税单和<strong>未使用实物</strong>盖章 → 再去旁边的 Global Blue / Planet 领退税（退信用卡前拍照留底）。</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h4>防盗、刷卡与城市税</h4>
+        <ul>
+          <li><strong>防盗：</strong>地铁开关门、波盖利亚门口、斗兽场排队时背包一律反背胸前，手机加防盗挂绳；护照锁酒店保险箱（随身用手机照片+复印件，退税/实名核验日再带原件）；紧急电话 <strong>112</strong>。</li>
+          <li><strong>刷卡避坑：</strong>带 2 张不同银行 Visa/Mastercard（支持 Apple Pay），POS 机问选 RMB 还是 EUR 时<strong>永远选 EUR</strong>（防高额 DCC 汇率坑）。</li>
+          <li><strong>现金与网络：</strong>换 <strong>€200–300 现金</strong>付城市税与小店；装好欧洲多国 eSIM + 保留国内卡收银行短信。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const storeKey = "eu2027_playbook_checks_v1";
+let saved = {};
+try {
+  saved = JSON.parse(localStorage.getItem(storeKey) || "{}");
+} catch (_) {
+  saved = {};
+}
+document.querySelectorAll('#todoList input[type="checkbox"]').forEach(cb => {
+  const k = cb.dataset.k;
+  if (saved[k]) {
+    cb.checked = true;
+    cb.closest("li").classList.add("done");
+  }
+  cb.addEventListener("change", () => {
+    saved[k] = cb.checked;
+    cb.closest("li").classList.toggle("done", cb.checked);
+    try {
+      localStorage.setItem(storeKey, JSON.stringify(saved));
+    } catch (_) {}
+  });
+});
+
+const tocBar = document.querySelector(".toc-bar");
+const tocLinks = Array.from(document.querySelectorAll(".toc-links a"));
+function setActiveToc(href) {
+  tocLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === href));
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", e => {
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    const isSticky = tocBar && getComputedStyle(tocBar).position === "sticky";
+    const offset = isSticky ? tocBar.offsetHeight + 12 : 12;
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
+    window.scrollTo({ top, behavior: "smooth" });
+    setActiveToc(href);
+    try {
+      history.replaceState(null, "", href);
+    } catch (_) {}
+  });
+});
+
+if (location.hash) {
+  setActiveToc(location.hash);
+}
+</script>
+</body>
+</html>

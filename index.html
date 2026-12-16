@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>没去过欧洲？1 张大图看懂 2027 春季 8 晚怎么玩 · 路线 A vs 路线 B</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE7;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --line: #E7E0D5;
+      --a: #C2410C;
+      --a-soft: #FFF1EB;
+      --b: #0F4C81;
+      --b-soft: #EDF5FC;
+      --free: #15803D;
+      --free-soft: #ECFDF5;
+      --paid: #C2410C;
+      --paid-soft: #FFF1EB;
+      --bad: #B91C1C;
+      --bad-soft: #FEF2F2;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: var(--b); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+
+    /* Top Header */
+    .hero-top {
+      padding: 20px 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FFFDF9 0%, var(--bg) 100%);
+    }
+    .meta-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .kicker {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      background: var(--surface-soft); padding: 4px 11px; border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+    .manual-link {
+      font-size: 13px; font-weight: 700; color: var(--ink);
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 6px 13px; border-radius: 999px;
+    }
+    .manual-link:hover { border-color: var(--ink); text-decoration: none; }
+    h1 {
+      margin: 4px 0 8px;
+      font-size: clamp(23px, 3.2vw, 34px);
+      line-height: 1.24; font-weight: 800; letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0 0 16px; font-size: 14.5px; color: var(--muted);
+    }
+    .subtitle strong { color: var(--ink); }
+
+    /* Big Route Switcher Cards */
+    .switcher {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    .route-pick {
+      text-align: left; background: var(--surface); border: 2px solid var(--line);
+      border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .route-pick:hover { transform: translateY(-2px); }
+    .route-pick.active-a {
+      border-color: var(--a); background: linear-gradient(180deg, #FFF8F4 0%, #FFFFFF 100%);
+    }
+    .route-pick.active-b {
+      border-color: var(--b); background: linear-gradient(180deg, #F3F8FE 0%, #FFFFFF 100%);
+    }
+    .pick-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .pick-tag {
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; color: #fff;
+    }
+    .pick-tag.a { background: var(--a); }
+    .pick-tag.b { background: var(--b); }
+    .pick-status { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .route-pick.active-a .pick-status { color: var(--a); }
+    .route-pick.active-b .pick-status { color: var(--b); }
+    .pick-title { font-size: 18px; font-weight: 800; line-height: 1.3; }
+    .pick-sub { font-size: 13px; color: var(--muted); }
+
+    /* Main Content Flow */
+    main { padding: 22px 0 60px; display: grid; gap: 26px; }
+    .block {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
+    }
+    .block-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .block-head h2 { margin: 0; font-size: 20px; font-weight: 800; }
+    .block-head span { font-size: 13px; color: var(--muted); }
+
+    /* 5-Step Visual Timeline */
+    .steps-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+    }
+    .step-card {
+      background: #FCFBF9; border: 1px solid var(--line); border-radius: 13px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .step-thumb {
+      height: 82px; background: var(--surface-soft); position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+    }
+    .step-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .step-num {
+      position: absolute; top: 6px; left: 6px; font-size: 11px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px; background: rgba(28, 25, 23, 0.82); color: #fff;
+    }
+    .step-body { padding: 9px 10px 10px; }
+    .step-when { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .step-what { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+    /* Map */
+    .map-wrap {
+      background: #DCE9F5; border: 1px solid #C5D6E8; border-radius: 14px; overflow: hidden;
+      position: relative;
+    }
+    .map-svg { display: block; width: 100%; height: auto; max-height: 460px; }
+    .map-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-top: 12px; font-size: 13px; color: var(--muted);
+    }
+    .gmap-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: #EEF4FA; color: var(--b); border: 1px solid rgba(15, 76, 129, 0.25);
+      white-space: nowrap;
+    }
+    .gmap-pill:hover { background: var(--b); color: #fff; text-decoration: none; }
+
+    /* City Section */
+    .city-section {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    }
+    .city-hero {
+      position: relative; height: 300px; background: #292524; overflow: hidden; cursor: zoom-in;
+    }
+    .city-hero img { width: 100%; height: 100%; object-fit: cover; }
+    .city-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,13,12,0.12) 0%, rgba(15,13,12,0.28) 48%, rgba(15,13,12,0.84) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 18px 22px; color: #fff;
+    }
+    .city-pill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hero-badge {
+      font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; color: #fff;
+      background: rgba(28, 25, 23, 0.72); backdrop-filter: blur(6px);
+    }
+    .hero-badge.a { background: rgba(194, 65, 12, 0.92); }
+    .hero-badge.b { background: rgba(15, 76, 129, 0.92); }
+    .city-hero-text h2 {
+      margin: 0 0 4px; font-size: clamp(22px, 3vw, 30px); font-weight: 800;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .city-hero-text p {
+      margin: 0; font-size: 14.5px; color: #F5F5F4; max-width: 760px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.45);
+    }
+
+    .city-inner { padding: 20px 22px 24px; display: grid; gap: 22px; }
+
+    /* Purpose + Daily Strip */
+    .purpose-box {
+      background: var(--surface-soft); border-radius: 13px; padding: 14px 16px;
+    }
+    .purpose-lead { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 10px; }
+    .day-pills { display: grid; gap: 8px; }
+    .day-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px 12px; font-size: 13px;
+    }
+    .day-row b { color: var(--ink); margin-right: 6px; }
+    .day-map-btn {
+      font-size: 12px; font-weight: 700; color: var(--b);
+      background: var(--b-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .day-map-btn:hover { background: var(--b); color: #fff; text-decoration: none; }
+
+    /* Big Picture Attraction Cards (2 columns, Image-First!) */
+    .sec-title {
+      margin: 0 0 12px; font-size: 17px; font-weight: 800;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
+    }
+    .sec-title small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+
+    .spot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .spot-grid > * { min-width: 0; }
+    .spot-card {
+      min-width: 0; background: #FCFBF9; border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .spot-carousel {
+      position: relative; aspect-ratio: 16 / 10; background: #EDE8DF; overflow: hidden;
+    }
+    .carousel-track {
+      display: flex; width: 100%; height: 100%;
+      overflow-x: auto; overflow-y: hidden;
+      scroll-snap-type: x mandatory; scroll-behavior: smooth;
+      scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch;
+    }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-slide {
+      flex: 0 0 100%; width: 100%; height: 100%;
+      scroll-snap-align: start; scroll-snap-stop: always;
+      position: relative; cursor: zoom-in;
+    }
+    .carousel-slide img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      user-select: none; -webkit-user-drag: none; transition: transform 0.25s ease;
+    }
+    .carousel-slide:hover img { transform: scale(1.02); }
+    .car-nav {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+      width: 34px; height: 34px; border-radius: 999px; border: 0;
+      background: rgba(28, 25, 23, 0.64); color: #fff;
+      font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(6px); transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .car-nav:hover { background: rgba(28, 25, 23, 0.88); transform: translateY(-50%) scale(1.06); }
+    .car-nav.prev { left: 10px; }
+    .car-nav.next { right: 10px; }
+    .car-counter {
+      position: absolute; right: 10px; bottom: 10px; z-index: 2; pointer-events: none;
+      font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(28, 25, 23, 0.74); color: #fff; backdrop-filter: blur(6px);
+      letter-spacing: 0.4px;
+    }
+    .thumb-strip {
+      display: grid; grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 5px; padding: 8px 10px; background: #F5F2EC;
+      border-bottom: 1px solid var(--line);
+    }
+    .thumb-btn {
+      appearance: none; -webkit-appearance: none; padding: 0; margin: 0;
+      border: 2px solid transparent; border-radius: 7px; overflow: hidden;
+      aspect-ratio: 4 / 3; background: #E7E2D8; cursor: pointer; opacity: 0.68;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .thumb-btn:hover { opacity: 0.96; }
+    .thumb-btn.active {
+      opacity: 1; border-color: #C2410C;
+      box-shadow: 0 2px 6px rgba(194, 65, 12, 0.28);
+    }
+    [data-route="B"] .thumb-btn.active {
+      border-color: #0F4C81;
+      box-shadow: 0 2px 6px rgba(15, 76, 129, 0.28);
+    }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 720px) {
+      .spot-grid { grid-template-columns: minmax(0, 1fr); }
+      .car-nav { width: 30px; height: 30px; font-size: 18px; }
+      .car-nav.prev { left: 7px; }
+      .car-nav.next { right: 7px; }
+      .thumb-strip { gap: 4px; padding: 7px 8px; }
+      .thumb-btn { border-radius: 5px; }
+    }
+    .spot-badges {
+      z-index: 2;
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; pointer-events: none;
+    }
+    .price-tag {
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;
+      color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    }
+    .price-tag.free { background: rgba(21, 128, 61, 0.94); }
+    .price-tag.paid { background: rgba(194, 65, 12, 0.94); }
+    .must-tag {
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+      background: rgba(28, 25, 23, 0.78); color: #fff; backdrop-filter: blur(6px);
+    }
+    .spot-body { padding: 12px 14px 14px; display: grid; gap: 5px; }
+    .spot-name { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .spot-line { font-size: 13px; color: #3F3A36; line-height: 1.45; }
+    .spot-line b { color: var(--ink); }
+
+    /* Big Food Strip */
+    .food-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .food-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .food-card {
+      background: #FCFBF9; border: 1px solid var(--line); border-radius: 13px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .food-img-box {
+      position: relative; aspect-ratio: 4 / 3; background: #EDE8DF; overflow: hidden; cursor: zoom-in;
+    }
+    .food-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .food-body { padding: 10px 12px 12px; display: grid; gap: 3px; }
+    .food-name { font-size: 14.5px; font-weight: 800; }
+    .food-desc { font-size: 12.5px; color: #44403C; }
+    .food-meta { font-size: 12px; font-weight: 700; color: var(--a); margin-top: 2px; }
+
+    /* Top 3 Pros / Cons + Details Drawer */
+    .top3-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .top3-box { border-radius: 12px; padding: 13px 15px; border: 1px solid var(--line); }
+    .top3-box.pro { background: var(--free-soft); border-color: rgba(21, 128, 61, 0.24); }
+    .top3-box.con { background: var(--bad-soft); border-color: rgba(185, 28, 28, 0.22); }
+    .top3-box h4 { margin: 0 0 8px; font-size: 14.5px; }
+    .top3-box.pro h4 { color: #14532D; }
+    .top3-box.con h4 { color: #7F1D1D; }
+    .top3-box ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; color: #292524; }
+
+    details.drawer {
+      border: 1px solid var(--line); border-radius: 12px; background: #FCFBF9; padding: 10px 14px;
+    }
+    details.drawer summary {
+      cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--ink); list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.drawer summary::-webkit-details-marker { display: none; }
+    .drawer-content {
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+      display: grid; gap: 12px; font-size: 13px; color: #3F3A36;
+    }
+    .drawer-content h5 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
+    .drawer-content ol, .drawer-content ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+    .info-chip-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    }
+
+    /* Final Decision Cards */
+    .decide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .decide-card {
+      background: #FCFBF9; border: 1px solid var(--line); border-radius: 13px; padding: 14px 16px;
+    }
+    .decide-card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .decide-card p { margin: 0 0 7px; font-size: 13px; color: #3F3A36; }
+    .cta-row {
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 800;
+      background: var(--ink); color: #fff;
+    }
+    .cta-btn:hover { opacity: 0.92; text-decoration: none; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(15, 13, 12, 0.92);
+      display: none; flex-direction: column; justify-content: space-between; padding: 14px 18px 20px; color: #fff;
+    }
+    .lightbox.open { display: flex; }
+    .lb-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #D6D3D1; }
+    .lb-close { background: rgba(255,255,255,0.16); color: #fff; padding: 7px 14px; border-radius: 999px; font-weight: 600; }
+    .lb-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; margin: 10px 0; }
+    .lb-stage img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(28, 25, 23, 0.72); color: #fff; width: 42px; height: 42px;
+      border-radius: 999px; font-size: 20px; display: grid; place-items: center;
+    }
+    .lb-nav.prev { left: 8px; }
+    .lb-nav.next { right: 8px; }
+    .lb-cap { text-align: center; max-width: 760px; margin: 0 auto; }
+    .lb-cap h3 { margin: 0 0 4px; font-size: 16px; }
+    .lb-cap p { margin: 0; font-size: 13px; color: #D6D3D1; }
+
+    @media (max-width: 960px) {
+      .steps-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .food-grid, .food-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .decide-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 12px; }
+      .switcher, .spot-grid, .top3-grid, .steps-strip { grid-template-columns: 1fr; }
+      .food-grid, .food-grid.cols-3 { grid-template-columns: 1fr; }
+      .city-hero { height: 220px; }
+      .city-hero-overlay { padding: 13px 14px; }
+      .city-inner { padding: 14px 13px 18px; gap: 18px; }
+      .block { padding: 15px 14px; }
+      .step-card { flex-direction: row; }
+      .step-thumb { width: 96px; height: auto; min-height: 76px; flex-shrink: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero-top">
+  <div class="wrap">
+    <div class="meta-row">
+      <span class="kicker">2026-12-16 核查版 · 大图小字一屏看懂</span>
+      <a class="manual-link" href="./playbook.html">定完路线再看完整买票/办签手册 →</a>
+    </div>
+    <h1>没去过欧洲？先看大图，1 分钟选出你们想去的路线</h1>
+    <p class="subtitle">
+      <strong>时间都帮你们算好了：</strong>2027-03-26（周五）下班后夜航出发 → 在欧洲住满 <strong>8 晚</strong> → 04-04（周日）起飞回国 → 04-05（周一清明节）落地，<strong>周二早 9 点正常上班</strong>。两人各背 7kg 随身背包，不去巴黎。
+    </p>
+
+    <div class="switcher" id="routeSwitcher">
+      <button class="route-pick active-a" data-route="A" id="btnRouteA">
+        <div class="pick-top">
+          <span class="pick-tag a">路线 A · 巴塞罗那 + 罗马</span>
+          <span class="pick-status">当前正在看 ✓</span>
+        </div>
+        <div class="pick-title">巴塞罗那（4 晚）→ 罗马（4 晚）</div>
+        <div class="pick-sub">奇幻高迪彩窗 + 暖阳海边 + 两千年古罗马｜全程只搬 1 次酒店｜广州土航价已查实</div>
+      </button>
+
+      <button class="route-pick" data-route="B" id="btnRouteB">
+        <div class="pick-top">
+          <span class="pick-tag b">路线 B · 纯意大利高铁顺线</span>
+          <span class="pick-status">点击切换对比 →</span>
+        </div>
+        <div class="pick-title">米兰（1 晚）→ 威尼斯（3 晚）→ 罗马（4 晚）</div>
+        <div class="pick-sub">欧洲段全坐高铁零内陆飞机｜大教堂 + 梦幻水城 + 古罗马｜深圳直飞省近 9 小时</div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lb-top">
+    <span id="lbCounter">1 / 1</span>
+    <button class="lb-close" id="lbClose">关闭 ESC</button>
+  </div>
+  <div class="lb-stage">
+    <button class="lb-nav prev" id="lbPrev" aria-label="上一张">‹</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb-nav next" id="lbNext" aria-label="下一张">›</button>
+  </div>
+  <div class="lb-cap">
+    <h3 id="lbTitle"></h3>
+    <p id="lbDesc"></p>
+  </div>
+</div>
+
+<script>
+const ROUTES = {
+  A: {
+    name: "路线 A（巴塞罗那 4 晚 + 罗马 4 晚）",
+    mapMode: "A",
+    trunkGmapLabel: "📍 在 Google Maps 看巴塞罗那核心线路图 ↗",
+    trunkGmapUrl: "https://www.google.com/maps/dir/?api=1&origin=Barcelona-El+Prat+Airport&destination=Barceloneta+Beach+Barcelona&waypoints=Placa+de+Catalunya+Barcelona%7CSagrada+Familia+Barcelona&travelmode=transit",
+    mapHint: "去程：广州起飞转机 1 次直抵巴塞罗那｜中程：巴塞罗那飞罗马（空中 1 小时 45 分）｜回程：罗马直转回广州，4/5 下午 16:50 落地回家吃晚饭。",
+    steps: [
+      { n:"① 出发", when:"3/26 周五晚 23:15", what:"下班去广州机场，乘土耳其航空夜航出发（¥14,160/2人已实查）", img:"./assets/bcn_scenery_1.jpg" },
+      { n:"② 第一站", when:"3/27–3/31（住 4 晚）", what:"巴塞罗那｜10:55 落地就逛，看高迪彩窗建筑、海边散步、吃海鲜饭", img:"./assets/bcn_landmark_1.jpg" },
+      { n:"③ 换城", when:"3/31 周三上午", what:"坐 1h45 飞机去罗马（选意大利航空直接含 8kg 随身包）", img:"./assets/rom_scenery_1.jpg" },
+      { n:"④ 第二站", when:"3/31–4/04（住 4 晚）", what:"罗马｜逛两千年斗兽场、梵蒂冈与万神殿，走路一串看遍古迹", img:"./assets/rom_landmark_1.jpg" },
+      { n:"⑤ 回家", when:"4/05 周一 16:50", what:"周日晚 20:00 罗马起飞，清明节下午落地广州，周二早 9 点上班不累", img:"./assets/rom_landmark_2.jpg" }
+    ],
+    cityKeys: ["bcn", "rom"]
+  },
+  B: {
+    name: "路线 B（米兰 1 晚 + 威尼斯 3 晚 + 罗马 4 晚）",
+    mapMode: "B",
+    trunkGmapLabel: "📍 在 Google Maps 看意大利全境高铁串联总图 ↗",
+    trunkGmapUrl: "https://www.google.com/maps/dir/?api=1&origin=Milano+Malpensa+Airport&destination=Leonardo+da+Vinci+International+Airport+Fiumicino&waypoints=Duomo+di+Milano%7CMilano+Centrale%7CVenezia+Santa+Lucia%7CRoma+Termini&travelmode=driving",
+    mapHint: "去程：深圳凌晨直飞米兰（海航约 01:45，先查 2027 开售）；故意住米兰首晚避开离境出关排队坑 → 高铁 2.5 小时到威尼斯 → 高铁 3.8 小时到罗马 → 4/5 清晨 05:00 回深圳。",
+    steps: [
+      { n:"① 出发", when:"3/27 周六凌晨 01:45", what:"周五晚下班去深圳机场，直飞约 11h 到米兰（先核实海航 2027 开售）", img:"./assets/mil_scenery_1.jpg" },
+      { n:"② 第一站", when:"3/27（住 1 晚缓冲）", what:"米兰｜清晨入关不慌！看大教堂登顶、长廊，晚上运河边吃顿好的", img:"./assets/mil_landmark_1.jpg" },
+      { n:"③ 第二站", when:"3/28–3/31（住 3 晚）", what:"坐高铁 2h30 直抵威尼斯主岛｜全城无汽车，坐船逛彩色岛与圣马可", img:"./assets/ven_scenery_1.jpg" },
+      { n:"④ 第三站", when:"3/31–4/04（住 4 晚）", what:"再坐高铁 3h50 南下罗马｜零内陆飞不受廉航尺寸卡壳", img:"./assets/rom_landmark_1.jpg" },
+      { n:"⑤ 回家", when:"4/05 周一清晨 05:00", what:"4/4 周日上午离境直飞深圳（若海航停售则自动切「巴塞罗那4+威尼斯4」）", img:"./assets/ven_scenery_2.jpg" }
+    ],
+    cityKeys: ["mil", "ven", "rom"]
+  }
+};
+
+const CITIES = {
+  bcn: {
+    titleA: "第 1 站：巴塞罗那（西班牙）· 住 4 晚",
+    subtitle: "西班牙东北部地中海边｜3 月底平均 17℃ 暖洋洋，阳光好过巴黎与尼斯",
+    heroImg: "./assets/bcn_landmark_1.jpg",
+    purpose: "大家大老远来巴塞罗那主要干三件事：① 看全世界独一无二的「高迪童话风建筑」；② 逛中世纪石头老城 + 傍晚去细腻金色沙滩吹海风；③ 吃鲜掉眉毛的海鲜饭和接地气 Tapas 小吃。",
+    days: [
+      { d:"Day 1（3/27 周六）", text:"10:55 落地放包 → 感恩大道看米拉/巴特罗外观 → 波盖利亚市场（周六开！）→ 哥特区 → 小巴塞罗那沙滩日落", url:"https://www.google.com/maps/dir/?api=1&origin=Placa+de+Catalunya+Barcelona&destination=Barceloneta+Beach+Barcelona&waypoints=Casa+Batllo+Barcelona%7CCasa+Mila+Barcelona%7CMercat+de+la+Boqueria+Barcelona%7CPont+del+Bisbe+Barcelona&travelmode=walking" },
+      { d:"Day 2（3/28 周日·复活节）", text:"09:30 早场奎尔公园 → 午休 → 16:30–17:30 圣家堂内场看彩窗神圣光柱（今天起夏令时 20:15 才天黑）", url:"https://www.google.com/maps/dir/?api=1&origin=Park+Guell+Barcelona&destination=Sagrada+Familia+Barcelona&travelmode=transit" },
+      { d:"Day 3（3/29 周一·复活节休）", text:"巴特罗之家龙脊屋顶早场 → 蒙锥克山俯瞰海港夕阳 → 晚上 7 Portes 吃百年海鲜饭", url:"https://www.google.com/maps/dir/?api=1&origin=Casa+Batllo+Barcelona&destination=Restaurant+7+Portes+Barcelona&waypoints=Mirador+de+l+Alcalde+Barcelona&travelmode=transit" },
+      { d:"Day 4（3/30 周二）", text:"Born 文艺老区小酒馆 → 15:30–17:00 上山顶 Bunkers 看全城（17:30 准时锁门！）→ Bar Cañete 大餐", url:"https://www.google.com/maps/dir/?api=1&origin=El+Xampanyet+Barcelona&destination=Bar+Canete+Barcelona&waypoints=MUHBA+Turo+de+la+Rovira+Barcelona&travelmode=transit" }
+    ],
+    spots: [
+      { id:"bcn_sagrada", img:"./assets/spots/bcn_sagrada_1.jpg", name:"圣家堂（内部彩窗）", price:"收费 €26（登塔 €36）", free:false, tag:"全城第 1 必看", goal:"看高迪盖了百年的白色森林石柱，下午阳光穿彩窗把整殿染成橘金梦幻光海", hours:"周一–五 09:00–19:00｜周六 09:00–18:00｜周日 10:30–19:00（4月延至 20:00）", warn:"只认官网提前约！16:30–18:00 进场光影最绝，体力有限不用花钱登塔" },
+      { id:"bcn_guell", img:"./assets/spots/bcn_guell_1.jpg", name:"奎尔公园（马赛克露台）", price:"收费 €18", free:false, tag:"核心出片", goal:"看糖果屋与彩色陶瓷波浪长椅，像走进糖果色童话园俯瞰城市与大海", hours:"每日 09:30–18:00/19:00（闭园前 1 小时止入）", warn:"中午极晒且旅行团塞满！只抢 09:30 早首场，迟到超 30 分钟作废" },
+      { id:"bcn_batllo", img:"./assets/spots/bcn_batllo_1.jpg", name:"巴特罗之家", price:"收费 Silver €34–40", free:false, tag:"高迪住宅首选", goal:"逛海洋波浪瓷砖房子，重点是上楼顶和「龙脊彩虹屋顶」近距离合影", hours:"每日 09:00–20:00（一般 19:15 末次入场）", warn:"千万别买最低价 Blue 档——不含龙脊屋顶！高迪公寓二选一进这栋就行" },
+      { id:"bcn_gracia_mila", img:"./assets/spots/bcn_gracia_mila_1.jpg", name:"感恩大道 & 米拉之家外观", price:"街区免费 / 入内 €29起", free:true, tag:"外观省钱拍", goal:"巴塞罗那最体面宽敞的大街，顺路免费拍外墙波浪石头大楼与百年路灯", hours:"街区全天免费｜米拉入内约 09:00–20:30", warn:"街区本身极安全好逛，预算想省就直接拍米拉外观，把门票留给巴特罗" },
+      { id:"bcn_gotic", img:"./assets/spots/bcn_gotic_1.jpg", name:"哥特区 & 叹息桥", price:"免费", free:true, tag:"免费拍照圣地", goal:"两步一拐弯的中世纪石巷与跨巷雕花石桥，随手拍都是欧洲电影画面", hours:"全天免费开放", warn:"老巷窄且人多时小偷多，拍照切记把小背包反背在胸前" },
+      { id:"bcn_boqueria", img:"./assets/spots/bcn_boqueria_1.jpg", name:"波盖利亚市场", price:"进场免费（吃喝现付）", free:true, tag:"吃货必逛", goal:"百年彩色菜市场，逛火腿、甜草莓与鲜活海鲜吧台体验烟火气", hours:"周一–六 08:00–20:30（周日与 3/29 复活节闭门！）", warn:"一定 3/27 周六落地就去！门口水果杯偏贵，往市场后半段吃更实惠" },
+      { id:"bcn_beach", img:"./assets/spots/bcn_beach_1.jpg", name:"小巴塞罗那沙滩", price:"免费", free:true, tag:"傍晚看海散步", goal:"市中心地铁 15 分钟就到的真正细腻金色沙滩，日落吹海风散步很舒坦", hours:"全天免费开放", warn:"3 月底海水约 14℃ 只能踩边散步看日落别下海；比尼斯石头海滩好走太多" },
+      { id:"bcn_bunkers", img:"./assets/spots/bcn_bunkers_1.jpg", name:"Bunkers 山顶全景台", price:"免费", free:true, tag:"全城俯瞰机位", goal:"站在山顶 360° 无遮挡俯瞰整个方块城与拔地而起的圣家堂", hours:"10月–4月每日 09:00–17:30 准时锁门清场", warn:"3 月底 20:15 才天黑，别等日落！15:30–17:00 上来拍斜阳光线正好" }
+    ],
+    foods: [
+      { img:"./assets/bcn_food_1.jpg", name:"西班牙海鲜铁锅饭", desc:"大铁锅现炖番红花海鲜饭，7 Portes 两人点一锅去壳海鲜饭+前菜就够吃", meta:"人均 €35–50 · 口碑店 7 Portes（需官网订）" },
+      { img:"./assets/bcn_food_2.jpg", name:"伊比利亚火腿 & Tapas 小碟", desc:"鹅肝牛柳、煎竹蛏配咸香手切火腿，吃一顿当地小馆比大酒店开心太多", meta:"人均 €20–30 · La Flauta / Cervecería Catalana" },
+      { img:"./assets/bcn_food_4.jpg", name:"现炸油条蘸浓热可可", desc:"外脆内软吉事果配一大杯滚烫厚巧克力酱，逛街累了随时来一份甜暖", meta:"人均 €5–8 · 哥特区老店随吃" }
+    ],
+    topPros: [
+      "圣家堂内场彩窗实景震撼度远超照片，Google 4.7★（16.7万+ 条实评）公认封神。",
+      "高迪建筑+老巷+海滩全在市区内，早上看教堂傍晚踩沙滩不累人。",
+      "避开兰布拉大街后吃 Tapas 很平价，人均 €20–30 就能吃得满足又地道。"
+    ],
+    topCons: [
+      "扒手技术全欧顶级（兰布拉大道、地铁门口高发），必须时刻防盗。",
+      "圣家堂+巴特罗+奎尔门票叠加肉痛，2 人轻松过 €200 且下午人挤。",
+      "3/28–29 撞复活节假期商场和波盖利亚市场关门；城市税 2 人 4 晚需另付现金 €62–74。"
+    ],
+    fullDrawer: `
+      <div class="info-chip-box">
+        <h5>👍👎 巴塞罗那完整口碑 & 实操底账</h5>
+        <ul>
+          <li><strong>完整好评补充：</strong>奎尔公园 09:30 早场好拍、波盖利亚市场后半段真货实惠、Eixample 棋盘大道安全体面即景点、Bunkers 免费全景视野绝佳。</li>
+          <li><strong>完整差评补充：</strong>兰布拉图片菜单拉客店踩雷多；奎尔 €18 性价比争议（4.2★）；老城夜喧闹异味偶发；3 月底海水 14℃ 不能游泳。</li>
+          <li><strong>安全区酒店：</strong>锁定 Eixample 扩展区（避开 Raval 与兰布拉南段），方向参考 <code>H10 Casanova</code> / <code>NH Barcelona Eixample</code>（注：<code>ibis Styles Centre</code> Accor 官网复活节无免费取消，办签先换可退房源）。</li>
+          <li><strong>官方买票域名：</strong>圣家堂 <code>sagradafamilia.org</code>、奎尔 <code>parkguell.barcelona</code>、巴特罗 <code>casabatllo.es</code>、西班牙广州签 BLS <code>web.blscn.cn/guangzhou/chinese/</code>。</li>
+        </ul>
+      </div>`
+  },
+
+  mil: {
+    titleB: "第 1 站：米兰（意大利）· 住 1 晚",
+    subtitle: "意大利北部高铁大枢纽｜第 1 天清晨落地顺宿 1 晚，既看大教堂又彻底避开出关/退税排队坑",
+    heroImg: "./assets/mil_landmark_1.jpg",
+    purpose: "大家来米兰不搞逛街购物，其实非常纯粹：① 上午/下午花半天看 135 座大理石尖塔大教堂+隔壁奢华长廊+城堡，景点一条线走路全搞定；② 吃顿正宗藏红花炖饭与炸小牛排；③ 第二天早上一脚油门坐高铁冲去威尼斯。",
+    days: [
+      { d:"Day 1（3/27 周六）", text:"清晨抵达米兰放包 → 下午米兰大教堂登顶 → 埃马努埃莱二世长廊 → 布雷拉小街 → 斯福尔扎城堡 → 晚上地铁去 Navigli 运河吃炖饭", url:"https://www.google.com/maps/dir/?api=1&origin=Duomo+di+Milano&destination=Arco+della+Pace+Milan&waypoints=Galleria+Vittorio+Emanuele+II+Milan%7CPinacoteca+di+Brera+Milan%7CCastello+Sforzesco+Milan&travelmode=walking" },
+      { d:"Day 1 傍晚补夜色", text:"从大教堂坐绿线地铁 15 分钟赴 Navigli 运河两岸喝小酒吃晚饭（破解“米兰晚上无聊”）", url:"https://www.google.com/maps/dir/?api=1&origin=Duomo+di+Milano&destination=Naviglio+Grande+Milan&travelmode=transit" }
+    ],
+    spots: [
+      { id:"mil_duomo", img:"./assets/spots/mil_duomo_1.jpg", name:"米兰大教堂 + 登屋顶平台", price:"收费 教堂€10 / 登顶套票€16–28", free:false, tag:"核心必看", goal:"坐电梯或走楼梯爬到纯白哥特石塔尖顶之间近距离看雕塑，极其震撼", hours:"教堂每日 08:00–19:00｜屋顶 09:00–19:00（18:10 止入）", warn:"下午 14:30–16:30 顺光拍照最好看；广场上硬塞鸽子玉米或系红绳的人千万躲远点" },
+      { id:"mil_galleria", img:"./assets/spots/mil_galleria_1.jpg", name:"埃马努埃莱二世长廊", price:"免费", free:true, tag:"顺脚必拍", goal:"就在大教堂正隔壁！抬头看巨型八角玻璃穹顶与精致马赛克地板，下雨也能逛拍", hours:"全天免费开放", warn:"免费拍大片就好，长廊里露天咖啡加收桌费极贵，别在这挨宰" },
+      { id:"mil_sforza", img:"./assets/spots/mil_sforza_1.jpg", name:"斯福尔扎城堡 & 和平门", price:"庭院免费（进馆收费）", free:true, tag:"顺路步行收尾", goal:"从长廊走路 12 分钟穿进百年红砖大城堡院子看喷泉，顺脚走到和平门打卡", hours:"庭院每日 07:00–19:30｜博物馆周二–日 10:00–17:30（周一闭）", warn:"城堡后面森皮奥内公园确实就是普通大草地，拍完合照就不用久留" },
+      { id:"mil_brera", img:"./assets/spots/mil_brera_1.jpg", name:"布雷拉艺术文艺街区", price:"街区免费", free:true, tag:"老城巷感", goal:"走石板小巷看独立画廊与香水店，补足大都市米兰最缺的温柔老欧洲感觉", hours:"全天免费开放", warn:"就在大教堂和城堡中间顺路拐进来，白天下午散步最惬意" },
+      { id:"mil_navigli", img:"./assets/spots/mil_navigli_1.jpg", name:"纳维利（Navigli）大运河傍晚", price:"免费", free:true, tag:"夜晚去处", goal:"打破“米兰晚上无聊”的地方！傍晚河岸全是本地年轻人喝开胃酒配小吃灯光", hours:"全天开放（18:00 后最热闹）", warn:"不要晚上一个人呆在中央火车站广场周围，去 Navigli 吃晚饭氛围好十倍" },
+      { id:"mil_lastsupper_tram", img:"./assets/spots/mil_lastsupper_tram_1.jpg", name:"《最后的晚餐》& 复古黄电车", price:"收费 2027 实价 €25（电车 €2.20）", free:false, tag:"极难抢可选", goal:"达·芬奇食堂壁画真迹虽只看 15 分钟气场独一无二；街上百年黄电车随手拍极出片", hours:"周二–日 08:15–19:00（周一闭馆！）", warn:"1–4 月门票已在 2026-12-10 开售（每周三 12:00 零星补票），提早 30 分钟凭护照取票" }
+    ],
+    foods: [
+      { img:"./assets/mil_food_1.jpg", name:"金黄藏红花米兰炖饭", desc:"加了牛骨髓高汤与珍贵藏红花的招牌金黄烩饭，米芯微微弹牙满嘴浓香", meta:"人均 €45–70 · Ratanà / 社区店" },
+      { img:"./assets/mil_food_2.jpg", name:"带骨现炸黄金小牛排", desc:"大肉排锤薄裹面包糠现炸成酥脆金黄色，挤点柠檬吃极过瘾完全不腻", meta:"人均 €30–45 · Osteria dell'Acquabella" },
+      { img:"./assets/mil_food_3.jpg", name:"大教堂街角油炸奶酪饺", desc:"大教堂旁排长队现炸出来的烫口馅饼，撕开牵丝芝士配番茄 €3–4 管饱", meta:"人均 €3–5 · Luini 老字号" }
+    ],
+    topPros: [
+      "大教堂登顶看石雕森林绝对值得单独跑一趟，长廊和城堡一条直线 1 天逛完不折腾。",
+      "本地美食非常扎实（炖饭、带骨小牛排、Luini 炸饺），很少让人失望。",
+      "意大利北部门户高铁枢纽，第二天一早 2.5 小时丝滑直插威尼斯不用再去机场。"
+    ],
+    topCons: [
+      "离开大教堂方圆一公里立刻像普通现代大都市，不爱买奢侈品确实不需要多住。",
+      "大教堂门口强塞玉米喂鸽子、套手绳拍照坑极多；公园风景确实普通。",
+      "机场高峰边检加新系统录入可能排 2 小时+——所以我们把米兰放第一站落地就睡一晚，绝不拿它当回国终点！"
+    ],
+    fullDrawer: `
+      <div class="info-chip-box">
+        <h5>🔎 对照你刚看过的米兰游记 · 6 条逐一核对</h5>
+        <ul>
+          <li>① <strong>不购物一下午够/晚无聊：</strong>大教堂圈确实 1 天够；晚上想热闹直接去 Navigli 运河吃晚饭。</li>
+          <li>② <strong>大教堂下午 2–3 点好拍+喂鸽子骗钱：</strong>属实（16:30 暖金光更绝），递玉米红绳直接走开。</li>
+          <li>③ <strong>森皮奥内公园普通/最后晚餐难抢：</strong>均属实；《最后晚餐》2027 实价 €25，12/10 已开售。</li>
+          <li>④ <strong>希尔顿旧+城市税 €10：</strong>€10 是 2026 冬奥期 4 星临时高税，2027 预计回调基准；车站区可选口碑翻新精品 <code>Hotel Berna</code> / <code>Starhotels Anderson</code>。</li>
+          <li>⑤ <strong>5km 打车 €20+机场坐公交：</strong>官表 5km 日间约 €13.60，坐机场快线与地铁最省钱防坑。</li>
+          <li>⑥ <strong>入出关排 2h 起步：</strong>放首站宿 1 晚正好把不确定排队吞掉，不误车不误退税。</li>
+        </ul>
+      </div>`
+  },
+
+  ven: {
+    titleB: "第 2 站：威尼斯（意大利）· 住 3 晚",
+    subtitle: "亚得里亚海泻湖无车水城｜你们只背 7kg 背包不住岛外，独享清晨空无一人的梦幻水巷",
+    heroImg: "./assets/ven_scenery_1.jpg",
+    purpose: "大家来威尼斯不是来赶景点的，而是来体验「地球上唯一整座城没有一辆汽车、出门全靠坐船走路的梦境」——早晨 7 点独享无人的圣马可广场、乘船看彩色渔村、在运河边喝着橙色酒等蓝调夕阳。",
+    days: [
+      { d:"Day 2（3/28 复活节）", text:"上午坐高铁直达威尼斯岛内站 → 酒店放包 → 里亚托桥 → 14:00 后圣马可广场/教堂（避上午弥撒）→ 叹息桥外景", url:"https://www.google.com/maps/dir/?api=1&origin=Venezia+Santa+Lucia+Station&destination=Bridge+of+Sighs+Venice&waypoints=Rialto+Bridge+Venice%7CPiazza+San+Marco+Venice&travelmode=walking" },
+      { d:"Day 3（3/29 周一）", text:"乘 12 路水上巴士去布拉诺彩色岛拍糖果屋 → 下午回主岛上学院桥看安康圣母教堂日落倒影", url:"https://www.google.com/maps/dir/?api=1&origin=Fondamente+Nove+Venice&destination=Basilica+di+Santa+Maria+della+Salute+Venice&waypoints=Burano+Venice%7CPonte+dell+Accademia+Venice&travelmode=transit" },
+      { d:"Day 4（3/30 周二）", text:"早起逛总督宫（走进叹息桥内部！）→ Cannaregio 小酒馆站着吃 Cicchetti → 火车站坐高铁南下罗马", url:"https://www.google.com/maps/dir/?api=1&origin=Doge+s+Palace+Venice&destination=Venezia+Santa+Lucia+Station&waypoints=Fondamenta+della+Misericordia+Venice&travelmode=walking" }
+    ],
+    spots: [
+      { id:"ven_sanmarco", img:"./assets/spots/ven_sanmarco_1.jpg", name:"圣马可广场 & 圣马可大教堂", price:"广场免费 / 教堂€10–30（钟楼€15）", free:false, tag:"威尼斯灵魂", goal:"看拜占庭金色马赛克大教堂穹顶；清晨 7 点能独享空荡广场与海鸥大片", hours:"广场全天｜教堂周一–六 09:30–17:15｜周日及节假日 14:00–17:15", warn:"大包禁入教堂须先去旁边免费存包；3/28 复活节下午 2 点后才对游客开门" },
+      { id:"ven_doge", img:"./assets/spots/ven_doge_1.jpg", name:"总督宫（含走进叹息桥里面）", price:"收费 提前30天 €30（现场 €35）", free:false, tag:"核心宫殿", goal:"看粉色大理石海上宫殿、金楼梯大议会厅，并且从廊道里面穿行「叹息桥」", hours:"3月 09:00–18:00｜4月 09:00–19:00（提前 1 小时止入）", warn:"提前 30 天官网买能省 €5 且免现场大队；总督宫门票已含广场另 3 个馆" },
+      { id:"ven_sighs", img:"./assets/spots/ven_sighs_1.jpg", name:"叹息桥（外景拍照）", price:"免费（进桥含总督宫票）", free:true, tag:"免费经典机位", goal:"站在连接运河的小石桥上仰拍这座雕刻精美的封闭大理石连廊", hours:"桥边外景全天免费拍", warn:"桥上拍照人群经常挤成一团，专心看镜头时务必死死护住随身包拉链" },
+      { id:"ven_rialto", img:"./assets/spots/ven_rialto_1.jpg", name:"里亚托桥（大运河中心拱桥）", price:"免费", free:true, tag:"大运河 C 位", goal:"威尼斯最古老的白色大理石商业桥，站在桥拱顶左右两面拍大运河船流极出片", hours:"全天免费开放", warn:"早晚人少光柔最美，桥上摊贩商业化较重不用急着消费" },
+      { id:"ven_burano", img:"./assets/spots/ven_burano_1.jpg", name:"布拉诺（Burano）彩色岛", price:"上岛免费（水上巴士船票另算）", free:true, tag:"高饱和童话", goal:"座座渔民小屋刷成明黄、玫红、天蓝、翠绿，晴天随便站街角都是绝美配色", hours:"全天开放（12 路船约 45 分钟）", warn:"阴天色彩会变闷，出门先看天气；小心穆拉诺玻璃岛常有带去高价水晶店的套路" },
+      { id:"ven_salute", img:"./assets/spots/ven_salute_1.jpg", name:"学院桥望安康圣母教堂", price:"桥面与教堂主殿免费", free:true, tag:"日落油画机位", goal:"全威尼斯夕阳蓝调最绝的角度：大运河船影配白色圆顶大教堂直接封神", hours:"桥全天开放", warn:"傍晚 18:00–19:30 前来卡位最合适" },
+      { id:"ven_gondola", img:"./assets/spots/ven_gondola_1.jpg", name:"贡多拉（Gondola）小水巷", price:"收费 白天€90/船（夜€110）", free:false, tag:"独一无二视角", goal:"坐在黑漆翘头船上钻进没有路能走到的小运河深处，仰看红砖老墙水影", hours:"全天有船（约 30 分钟/趟）", warn:"€90 是包整艘船价不是按人头！上船前请对着码头公式牌确认好价格时长" },
+      { id:"ven_grandcanal", img:"./assets/spots/ven_grandcanal_1.jpg", name:"大运河 & 2027 入城费提醒", price:"住岛酒店 €0（但必申免费 QR 码）", free:true, tag:"必看新规", goal:"坐 1 号水上巴士穿行大运河两岸两百年豪宅宫殿，像流动电影；但别踩入城费红线", hours:"2027-03-26 起（3/26–29 含）08:30–16:30 抽查", warn:"2027 住岛酒店不用交 €5–10，但务必上 cda.ve.it 领免费豁免 QR 码！不领查到罚 €25–150；水上巴士买通票比单程 €9.50 划算太多" }
+    ],
+    foods: [
+      { img:"./assets/ven_food_1.jpg", name:"小酒馆塔帕斯 Cicchetti", desc:"本地人最爱吃法！站在河边柜台 €2–4 一口吃鳕鱼泥抹面包配半杯白葡萄酒", meta:"人均 €10–18 · Cannaregio 运河边" },
+      { img:"./assets/ven_food_2.jpg", name:"威尼斯墨鱼汁意面", desc:"黑亮亮的海味乌贼墨面，鲜香劲道，虽然会染黑牙但来水城必尝一回", meta:"人均 €40–70 · Antiche Carampane 等" },
+      { img:"./assets/ven_food_3.jpg", name:"发源于此的橙色 Spritz", desc:"威尼斯街头下午人手一杯的清爽气泡微醺鸡尾酒，配着落日喝超惬意", meta:"人均 €4–6 · 全城小酒馆都有" },
+      { img:"./assets/ven_food_4.jpg", name:"威尼斯酸甜洋葱沙丁鱼", desc:"千年威尼斯水手传统名菜，炸鲜沙丁鱼拌软甜焦糖洋葱与松子葡萄干非常开胃", meta:"人均 €35–55 · Osteria Anice Stellato" }
+    ],
+    topPros: [
+      "清晨 7 点住在岛内走出门独享空无一人的圣马可与小运河，一生难忘。",
+      "全岛无车带来的松弛感+彩色岛高饱和画面+站着吃的平价 Cicchetti 小酒馆很有特色。",
+      "你们背 7kg 背包直接住进本岛火车站旁无跨桥酒店，彻底绕开了「拖大箱上百级石桥」的痛苦。"
+    ],
+    topCons: [
+      "住宿全意最贵（复活节样本升到 €250–350/晚且房型偏旧）；水上巴士单程就要 €9.50。",
+      "2027 复活节（3/26–29）恰逢威尼斯最挤周末+入城费日，忘申免费酒店 QR 码会被罚 €25–150。",
+      "景区餐饮易收座位费(€2–4/人)且 3 月底偶有湿冷阴风，出片极看天气。"
+    ],
+    fullDrawer: `
+      <div class="info-chip-box">
+        <h5>👍👎 威尼斯完整口碑 & 实操底账</h5>
+        <ul>
+          <li><strong>完整避雷补充：</strong>水上巴士上下船与跨桥人群极易遇扒手；桥头“送玫瑰/套手绳”直接要钱；圣马可/总督宫不预约排 2h+；穆拉诺玻璃岛易带入销售漏斗。</li>
+          <li><strong>安全免搬桥酒店选区：</strong>住主岛火车站旁无跨桥区 <code>Cannaregio / Santa Croce</code>（参考方向 <code>Hotel Abbazia</code> / <code>NH Santa Lucia</code> / <code>Hotel Moresco</code>），切勿省钱住岛外梅斯特雷（每天往返耗掉 1.5h 还没了空城红利）。</li>
+          <li><strong>官方订票与餐厅：</strong>圣马可 <code>basilicasanmarco.skiperformance.com</code>、总督宫 <code>palazzoducale.visitmuve.it</code>、豁免码 <code>cda.ve.it</code>；高分馆参考 <code>Anice Stellato</code> / <code>Antiche Carampane</code> / <code>Ai Artisti</code> / <code>La Zucca</code>（均须订位）。</li>
+        </ul>
+      </div>`
+  },
+
+  rom: {
+    titleA: "第 2 站：罗马（意大利）· 住 4 晚",
+    titleB: "第 3 站：罗马（意大利）· 住 4 晚",
+    subtitle: "两千年露天古罗马历史首都｜两条线都在 3/31 之后进罗马，正好躲开复活节梵蒂冈闭馆，18℃ 暴走超爽",
+    heroImg: "./assets/rom_landmark_1.jpg",
+    purpose: "大家大老远飞来罗马干三件事：① 亲眼站到两千年斗兽场、万神殿与梵蒂冈艺术殿堂面前震撼一下；② 在紧凑老城里不用倒车，靠双脚半天串完三四座世界地标；③ 吃正宗不加奶油的罗马培根蛋酱意面和手工冰淇淋。",
+    days: [
+      { d:"3/31（周三 晚）", text:"抵达罗马安顿后夜逛纳沃纳广场 → 万神殿外观 → 22:00 后看免票清净的许愿池", url:"https://www.google.com/maps/dir/?api=1&origin=Piazza+Navona+Rome&destination=Trevi+Fountain+Rome&waypoints=Pantheon+Rome&travelmode=walking" },
+      { d:"4/01（周四）", text:"09:00 早场斗兽场 + 古罗马广场 → 傍晚去街对面高坡栏杆免门票拍斗兽场夕阳", url:"https://www.google.com/maps/dir/?api=1&origin=Colosseum+Rome&destination=Via+Nicola+Salvi+Rome&waypoints=Roman+Forum+Rome&travelmode=walking" },
+      { d:"4/02（五）", text:"09:00 梵蒂冈博物馆+西斯廷 → 下午圣天使桥拍日落蓝调倒影 → 晚吃 Armando 意面", url:"https://www.google.com/maps/dir/?api=1&origin=Vatican+Museums&destination=Armando+al+Pantheon+Rome&waypoints=Ponte+Sant+Angelo+Rome&travelmode=walking" },
+      { d:"4/03（六）& 4/04（周日走）", text:"周六 07:30 圣彼得大教堂登顶 → 万神殿(€7) → 西班牙阶梯日落｜周日避开免费日长队，逛老街午后去机场退税回家", url:"https://www.google.com/maps/dir/?api=1&origin=St+Peter+s+Basilica+Vatican&destination=Terrazza+del+Pincio+Rome&waypoints=Pantheon+Rome%7CSpanish+Steps+Rome&travelmode=walking" }
+    ],
+    spots: [
+      { id:"rom_colosseum", img:"./assets/spots/rom_colosseum_1.jpg", name:"罗马斗兽场", price:"收费 €18（地下/地板 €24）", free:false, tag:"人类奇观", goal:"走进两千年前容纳数万观众的角斗士石拱大竞技场，傍晚在北侧天桥坡道拍暖橘夕阳大片", hours:"每日 08:30–19:15（夏令时后，18:15 止入）", warn:"地下层提前 30 天卡点抢、地板提前 7 天；4/04 首周日虽免费但会排 2–3 小时绝别那天去" },
+      { id:"rom_forum", img:"./assets/spots/rom_forum_1.jpg", name:"古罗马广场废墟", price:"含在斗兽场票内 / 山顶外拍免费", free:true, tag:"顺游全景", goal:"漫步凯旋门与帝国神庙残柱；不进园也能从市政厅山免费露台直接俯瞰整片遗址", hours:"每日 09:00–19:15", warn:"园内全是暴晒石板大坡没有遮挡，记得带水和防晒帽" },
+      { id:"rom_vatican", img:"./assets/spots/rom_vatican_1.jpg", name:"圣彼得大教堂 & 梵蒂冈博物馆", price:"大教堂免费（登顶 €17–22）/ 博物馆 €27", free:false, tag:"艺术巅峰", goal:"世界最大天主教堂免费进；博物馆直奔拉斐尔画室与米开朗基罗西斯廷穹顶画", hours:"大教堂 07:00–19:00（周三上午停）｜博物馆周一–六 08:00–20:00（周日与 3/29 闭）", warn:"博物馆提前 60 天必抢！大教堂虽免费但 08:30 后安检排 90 分钟+，务必 07:30 到" },
+      { id:"rom_pantheon", img:"./assets/spots/rom_pantheon_1.jpg", name:"万神殿（9 米天窗光柱）", price:"收费 €7", free:false, tag:"性价比王", goal:"保存两千年最完好的大圆顶神庙，晴天阳光从顶部无玻璃大圆洞射成神圣光柱", hours:"每日 09:00–19:00（18:30 止入）", warn:"只花 €7 就够！认准官网 direzionemuseiroma.cultura.gov.it 别点进高价代理站" },
+      { id:"rom_trevi", img:"./assets/spots/rom_trevi_1.jpg", name:"特雷维许愿池", price:"免费（白天池边 €2 · 晚10/早9前免）", free:true, tag:"卡点省钱免挤", goal:"《罗马假日》同款巴洛克海神大喷泉，晚上蓝绿灯打出来配夜色最梦幻", hours:"收费下池周二–日 09:00–22:00｜周一/五 11:30–22:00（只刷卡）", warn:"重要新规：白天近距离下池台阶要收 €2！晚 22:00 后或早 09:00 前去既免钱又没密集人头" },
+      { id:"rom_santangelo", img:"./assets/spots/rom_santangelo_1.jpg", name:"圣天使桥 & 台伯河日落", price:"桥面免费", free:true, tag:"最佳蓝调机位", goal:"桥上 10 座白色大理石天使雕像配河水倒影，镜头直接对准远方圣彼得金色穹顶", hours:"全天免费开放", warn:"日落后 20 分钟蓝调时刻最绝，完全不用花门票钱" },
+      { id:"rom_navona", img:"./assets/spots/rom_navona_1.jpg", name:"纳沃纳广场四河喷泉", price:"免费", free:true, tag:"夜景溜达", goal:"古战车场变成长椭圆热闹广场，看大师级喷泉雕塑配街头小提琴画师", hours:"全天免费开放", warn:"距离万神殿只要走 6 分钟，别在广场正对着的景区露天桌坐着吃正餐（偏贵）" },
+      { id:"rom_trastevere", img:"./assets/spots/rom_trastevere_1.jpg", name:"特拉斯提弗列老街区", price:"免费", free:true, tag:"松弛收尾地", goal:"爬满常春藤的暖黄色老石巷与家庭小餐馆，体验最真切可爱的罗马市井烟火气", hours:"全天免费开放", warn:"4/04 周日全市大景点免费爆堵，最后一天安安心心躲来这里喝咖啡吃冰淇淋再走最聪明" }
+    ],
+    foods: [
+      { img:"./assets/rom_food_1.jpg", name:"罗马正宗培根蛋酱意面", desc:"不放奶油只用蛋黄、羊奶酪、黑胡椒和焦香猪颊肉挂满面条，鲜香挂壁", meta:"人均 €30–45 · Armando al Pantheon（提前30天订）" },
+      { img:"./assets/rom_food_2.jpg", name:"现烤白披萨 & 炸饭团", desc:"鲜花广场旁百年老店现出炉薄脆切块披萨，当早午路餐买着走吃极满足", meta:"人均 €5–15 · Antico Forno Roscioli" },
+      { img:"./assets/rom_food_3.jpg", name:"意式手工冰淇淋 Gelato", desc:"开心果、黑巧、榛子味绵密不甜腻，罗马逛累了每天必来两球", meta:"人均 €3–4 · 找带金属盖桶的真手工店" },
+      { img:"./assets/rom_food_4.jpg", name:"绵密咖啡提拉米苏", desc:"现烤意式咖啡浸手指饼干配顺滑芝士微苦可可粉，解乏神器", meta:"人均 €5–7 · 罗马甜品老店" }
+    ],
+    topPros: [
+      "斗兽场、梵蒂冈与万神殿三大世界级奇观密度极高，实景压迫感无可取代。",
+      "老城区核心地标彼此走路十几分钟全串完，3 月底 18℃ 暴走体感极其舒服。",
+      "罗马四大传统意面、切块白披萨与 Gelato 价廉物美，只要避开景区招揽店极难踩雷。"
+    ],
+    topCons: [
+      "所有核心馆都极依赖提前抢票且安检队很长（4/04 撞每月免费周日，务必那天只逛街不进大馆）。",
+      "许愿池、地铁与斗兽场附近扒手和街头“免排队黄牛/假角斗士”套路多。",
+      "3 月底约四成天数有阵雨；离境只有 7kg 手提包走机场须过安检去「E 区禁区内」办海关盖章退税，建议提前 3 小时到机场。"
+    ],
+    fullDrawer: `
+      <div class="info-chip-box">
+        <h5>👍👎 罗马完整口碑 & 实操底账</h5>
+        <ul>
+          <li><strong>完整好评补充：</strong>圣天使城堡常超预期、纳沃纳至万神殿夜间安全又美、Trastevere 河西老区像电影、城市街头免费小喷泉直饮水省买水钱。</li>
+          <li><strong>完整差评补充：</strong>圣彼得早饭后安检排 90 分钟起；Termini 火车站南/东暗巷夜里治安观感差；许愿池白天池边收 €2 且挤满自拍杆；2 人 4 晚现场需交城市税 €48–60 现金。</li>
+          <li><strong>安全区酒店：</strong>选 Monti、Repubblica 中心或梵蒂冈旁 Prati 区（参考 <code>Ruby Giulia Hotel Rome</code> / <code>Hotel Virgilio</code> / <code>Boutique Hotel Piedra</code>），切忌住 Termini 站后暗巷。</li>
+          <li><strong>退税关键提醒：</strong>因为你们全程不托运（7kg 背包在身上），罗马离境务必**先线上值机 → 过安检与边检进 E 登机禁区 → 再找海关盖章退税**（别在外面大厅白排队）。</li>
+        </ul>
+      </div>`
+  }
+};
+
+let state = { route: "A" };
+let galleryList = [];
+let lbIndex = 0;
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function buildSVGMap(routeKey) {
+  const showA = routeKey === "A";
+  const showB = routeKey === "B";
+  return `
+    <svg class="map-svg" viewBox="30 20 840 580" role="img" aria-label="路线示意地图">
+      <defs>
+        <clipPath id="mapClip"><rect x="30" y="20" width="840" height="580" rx="12" /></clipPath>
+        <marker id="arrowA" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#C2410C" />
+        </marker>
+        <marker id="arrowB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0F4C81" />
+        </marker>
+      </defs>
+      <g clip-path="url(#mapClip)">
+        <rect x="30" y="20" width="840" height="580" fill="#D8E8F6" />
+        <path d="M 6.0,-6.4 L 6.0,619.8 L 78.0,613.2 L 97.2,560.5 L 130.8,474.8 L 159.6,448.4 L 206.2,430.0 L 250.8,402.3 L 260.4,369.3 L 253.2,359.4 L 246.0,323.2 L 279.6,296.8 L 322.8,300.1 L 359.8,304.1 L 394.8,319.9 L 433.2,296.8 L 450.5,276.4 L 466.8,270.5 L 495.6,250.7 L 530.6,230.3 L 572.4,250.7 L 596.4,277.0 L 606.0,329.8 L 634.8,362.7 L 682.8,402.3 L 706.8,425.3 L 754.8,441.8 L 786.0,465.5 L 822.0,501.1 L 853.2,633.0 L 898.8,600.0 L 894.0,507.7 L 927.6,489.3 L 985.2,534.1 L 990.0,501.1 L 918.0,448.4 L 870.0,422.0 L 879.6,395.7 L 831.6,382.5 L 764.4,296.8 L 750.0,282.3 L 706.8,254.0 L 692.4,227.6 L 702.0,194.7 L 693.4,162.4 L 735.6,145.2 L 763.4,148.5 L 754.8,184.8 L 783.6,178.2 L 817.2,224.3 L 884.4,290.2 L 894.0,-6.4 Z" fill="#F2ECE1" stroke="#B7AD9D" stroke-width="1.4" />
+        <path d="M 217.2,547.3 L 250.8,524.2 L 265.2,540.7 L 243.6,567.0 L 222.0,557.2 Z" fill="#F2ECE1" stroke="#B7AD9D" stroke-width="1.2" />
+        <path d="M 553.2,323.2 L 560.4,362.7 L 543.6,428.6 L 526.8,418.8 L 514.8,375.9 L 531.6,339.7 Z" fill="#F2ECE1" stroke="#B7AD9D" stroke-width="1.2" />
+        <path d="M 548.4,441.8 L 570.0,481.4 L 562.8,573.6 L 505.2,586.8 L 500.4,520.9 L 495.6,461.6 L 524.4,451.7 Z" fill="#F2ECE1" stroke="#B7AD9D" stroke-width="1.2" />
+        <path d="M 30.0,323.2 L 102.0,343.0 L 183.6,356.1 L 253.2,359.4 M 466.8,270.5 L 462.0,244.1 L 423.6,184.8 L 435.6,135.3 L 442.8,112.3 M 390.0,112.3 L 414.0,92.5 L 442.8,112.3 M 442.8,112.3 L 505.2,95.8 L 548.4,92.5 L 603.6,89.2 L 654.0,66.1 L 697.2,82.6 L 759.6,92.5 L 763.4,148.5" fill="none" stroke="#C5B9A7" stroke-width="1.2" stroke-dasharray="5 4" />
+
+        <text x="58" y="346" font-size="14" font-weight="700" fill="#9A8F80" letter-spacing="2">西班牙 SPAIN</text>
+        <text x="275" y="195" font-size="14" font-weight="700" fill="#9A8F80" letter-spacing="2">法国 FRANCE</text>
+        <text x="562" y="295" font-size="14" font-weight="700" fill="#9A8F80" letter-spacing="2">意大利 ITALY</text>
+        <text x="348" y="455" font-size="12.5" font-style="italic" fill="#6789A8" letter-spacing="2">地中海 MEDITERRANEAN SEA</text>
+
+        <g opacity="${showA ? 1 : 0.14}">
+          <path d="M 206.3,429.6 Q 455,478 701.8,395.5" fill="none" stroke="#C2410C" stroke-width="4.5" stroke-dasharray="9 6" marker-end="url(#arrowA)" />
+          <rect x="366" y="425" width="196" height="27" rx="13.5" fill="#FFF1EB" stroke="#C2410C" stroke-width="1.4" />
+          <text x="464" y="443" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C2410C">✈ 空中直飞 1h45（换城 1 次）</text>
+        </g>
+
+        <g opacity="${showB ? 1 : 0.14}">
+          <path d="M 543.1,160.8 L 693.1,162.4" fill="none" stroke="#0F4C81" stroke-width="4.5" marker-end="url(#arrowB)" />
+          <path d="M 693.1,162.4 Q 726,278 701.8,395.5" fill="none" stroke="#0F4C81" stroke-width="4.5" marker-end="url(#arrowB)" />
+          <rect x="558" y="121" width="118" height="25" rx="12.5" fill="#EDF5FC" stroke="#0F4C81" stroke-width="1.4" />
+          <text x="617" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#0F4C81">🚄 高铁 2h30</text>
+          <rect x="719" y="264" width="136" height="25" rx="12.5" fill="#EDF5FC" stroke="#0F4C81" stroke-width="1.4" />
+          <text x="787" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#0F4C81">🚄 高铁 3h50</text>
+        </g>
+
+        <g transform="translate(206.3,429.6)" opacity="${showA ? 1 : 0.25}">
+          <circle r="10.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="-78" y="-42" width="156" height="28" rx="8" fill="#C2410C" />
+          <text x="0" y="-23" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">① 巴塞罗那（4 晚）</text>
+        </g>
+
+        <g transform="translate(543.1,160.8)" opacity="${showB ? 1 : 0.25}">
+          <circle r="9.5" fill="#0F4C81" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="-136" y="-38" width="122" height="26" rx="8" fill="#0F4C81" />
+          <text x="-75" y="-20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">① 米兰（1 晚）</text>
+        </g>
+
+        <g transform="translate(693.1,162.4)" opacity="${showB ? 1 : 0.25}">
+          <circle r="10" fill="#0D7490" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="6" y="-38" width="132" height="26" rx="8" fill="#0D7490" />
+          <text x="72" y="-20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">② 威尼斯（3 晚）</text>
+        </g>
+
+        <g transform="translate(701.8,395.5)">
+          <circle r="11.5" fill="#8A6A2F" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="-82" y="16" width="164" height="28" rx="8" fill="#8A6A2F" />
+          <text x="0" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">终点：罗马（住 4 晚）</text>
+        </g>
+      </g>
+    </svg>
+  `;
+}
+
+function registerImg(src, title, desc) {
+  const idx = galleryList.length;
+  galleryList.push({ src, title, desc });
+  return idx;
+}
+
+function renderCitySection(key, routeKey) {
+  const c = CITIES[key];
+  const heroTitle = routeKey === "A" ? (c.titleA || c.titleB) : (c.titleB || c.titleA);
+  const heroIdx = registerImg(c.heroImg, heroTitle, c.subtitle);
+  const routeBadgeCls = routeKey === "A" ? "a" : "b";
+
+  const spotsHtml = c.spots.map(s => {
+    const imgs = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `./assets/spots/${s.id}_${n}.jpg`);
+    const spotDesc = `${s.goal}｜开放：${s.hours}｜提醒：${s.warn}`;
+    spotGalleries[s.id] = imgs.map((src, i) => ({
+      src,
+      title: `${heroTitle} · ${s.name}（第 ${i + 1} / 8 视角）`,
+      desc: spotDesc
+    }));
+    const slidesHtml = imgs.map((src, i) => `
+      <div class="carousel-slide" data-spot-id="${s.id}" data-slide-idx="${i}" role="button" tabindex="0" aria-label="放大查看 ${esc(s.name)} 第 ${i + 1} 张实拍">
+        <img src="${src}" alt="${esc(s.name)} 实拍 ${i + 1}" ${i === 0 ? 'loading="eager"' : 'loading="lazy" decoding="async"'} />
+      </div>
+    `).join("");
+    const thumbsHtml = imgs.map((src, i) => `
+      <button type="button" class="thumb-btn ${i === 0 ? "active" : ""}" data-thumb-idx="${i}" aria-label="切换 ${esc(s.name)} 第 ${i + 1} 张实拍">
+        <img src="${src}" alt="${esc(s.name)} 缩略图 ${i + 1}" loading="lazy" decoding="async" />
+      </button>
+    `).join("");
+    return `
+      <article class="spot-card" data-spot-card="${s.id}">
+        <div class="spot-carousel">
+          <div class="carousel-track">${slidesHtml}</div>
+          <div class="spot-badges">
+            <span class="price-tag ${s.free ? "free" : "paid"}">${esc(s.price)}</span>
+            <span class="must-tag">${esc(s.tag)}</span>
+          </div>
+          <button type="button" class="car-nav prev" aria-label="上一张实拍">‹</button>
+          <button type="button" class="car-nav next" aria-label="下一张实拍">›</button>
+          <div class="car-counter">1 / 8</div>
+        </div>
+        <div class="thumb-strip">${thumbsHtml}</div>
+        <div class="spot-body">
+          <div class="spot-name">${esc(s.name)}</div>
+          <div class="spot-line"><b>🎯 来干嘛：</b>${esc(s.goal)}</div>
+          <div class="spot-line"><b>🕒 开放时间：</b>${esc(s.hours)}</div>
+          <div class="spot-line"><b>⚠️ 避坑：</b>${esc(s.warn)}</div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  const foodsHtml = c.foods.map(f => {
+    const idx = registerImg(f.img, `${heroTitle}美食 · ${f.name}`, `${f.desc}（${f.meta}）`);
+    return `
+      <article class="food-card">
+        <div class="food-img-box" data-lb="${idx}">
+          <img src="${f.img}" alt="${esc(f.name)}" loading="eager" />
+        </div>
+        <div class="food-body">
+          <div class="food-name">${esc(f.name)}</div>
+          <div class="food-desc">${esc(f.desc)}</div>
+          <div class="food-meta">${esc(f.meta)}</div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  return `
+    <section class="city-section">
+      <div class="city-hero" data-lb="${heroIdx}">
+        <img src="${c.heroImg}" alt="${esc(heroTitle)}" loading="eager" />
+        <div class="city-hero-overlay">
+          <div class="city-pill-row">
+            <span class="hero-badge ${routeBadgeCls}">${routeKey === "A" ? "路线 A 站点" : "路线 B 站点"}</span>
+            <span class="hero-badge">点击大图可全屏放大 ↗</span>
+          </div>
+          <div class="city-hero-text">
+            <h2>${esc(heroTitle)}</h2>
+            <p>${esc(c.subtitle)}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="city-inner">
+        <div class="purpose-box">
+          <p class="purpose-lead">🧭 大家来这玩什么？${esc(c.purpose)}</p>
+          <div class="day-pills">
+            ${c.days.map(d => `
+              <div class="day-row">
+                <div><b>${esc(d.d)}</b>${esc(d.text)}</div>
+                <a class="day-map-btn" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">📍 地图顺路导航 ↗</a>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div>
+          <h3 class="sec-title">
+            <span>📸 必看特色景点（每点 8 张多角度实拍 · 点击大图全屏看细节）</span>
+            <small>← 左右滑动 / 点下方小图切换，绿标免费 / 橙标收费 →</small>
+          </h3>
+          <div class="spot-grid">${spotsHtml}</div>
+        </div>
+
+        <div>
+          <h3 class="sec-title">
+            <span>🍽️ 这座城必吃什么？</span>
+            <small>均配 Google Maps ≥4.4★ 口碑老店参考</small>
+          </h3>
+          <div class="food-grid ${c.foods.length === 3 ? "cols-3" : ""}">${foodsHtml}</div>
+        </div>
+
+        <div>
+          <h3 class="sec-title">
+            <span>👍👎 去过的人最夸 &amp; 最骂（10 秒看完精华）</span>
+            <small>下面可点开看完整底账与官网链接</small>
+          </h3>
+          <div class="top3-grid">
+            <div class="top3-box pro">
+              <h4>👍 游客最夸这 3 点</h4>
+              <ul>${c.topPros.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            </div>
+            <div class="top3-box con">
+              <h4>👎 最容易踩雷这 3 点</h4>
+              <ul>${c.topCons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            </div>
+          </div>
+          <details class="drawer" style="margin-top:12px;">
+            <summary><span>📂 展开看完整好差评、安全区酒店与官方买票网站</span><span>点开 ▾</span></summary>
+            <div class="drawer-content">${c.fullDrawer}</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function render() {
+  galleryList = [];
+  const r = ROUTES[state.route];
+
+  document.getElementById("btnRouteA").className = "route-pick" + (state.route === "A" ? " active-a" : "");
+  document.getElementById("btnRouteB").className = "route-pick" + (state.route === "B" ? " active-b" : "");
+  document.querySelector("#btnRouteA .pick-status").textContent = state.route === "A" ? "当前正在看 ✓" : "点击切换对比 →";
+  document.querySelector("#btnRouteB .pick-status").textContent = state.route === "B" ? "当前正在看 ✓" : "点击切换对比 →";
+
+  const stepsHtml = r.steps.map(s => `
+    <div class="step-card">
+      <div class="step-thumb">
+        <img src="${s.img}" alt="${esc(s.when)}" loading="eager" />
+        <span class="step-num">${esc(s.n)}</span>
+      </div>
+      <div class="step-body">
+        <div class="step-when">${esc(s.when)}</div>
+        <div class="step-what">${esc(s.what)}</div>
+      </div>
+    </div>
+  `).join("");
+
+  const citiesHtml = r.cityKeys.map(k => renderCitySection(k, state.route)).join("");
+
+  const html = `
+    <section class="block">
+      <div class="block-head">
+        <h2>🚀 10 秒看懂整趟怎么走：${esc(r.name)}</h2>
+        <span>从广州/深圳下班出门到周二早 9 点上班，一站不落</span>
+      </div>
+      <div class="steps-strip">${stepsHtml}</div>
+      <div class="map-wrap">${buildSVGMap(r.mapMode)}</div>
+      <div class="map-footer">
+        <span>${esc(r.mapHint)}</span>
+        <a class="gmap-pill" href="${esc(r.trunkGmapUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.trunkGmapLabel)}</a>
+      </div>
+    </section>
+
+    ${citiesHtml}
+
+    <section class="block">
+      <div class="block-head">
+        <h2>⚖️ 看完大图，10 秒拍板选 A 还是选 B</h2>
+        <span>两条路线 2 人机酒总估算都在 ¥2.3 万–¥2.8 万，不差太多，核心看你们想要什么体感</span>
+      </div>
+      <div class="decide-grid">
+        <div class="decide-card">
+          <h3>⏱️ 谁更省心省力？</h3>
+          <p><strong>路线 A（巴塞罗那+罗马）：</strong>只换 1 次酒店，广州土耳其航空 ¥14,160/2人 价格已查实、4/5 下午回家吃晚饭。</p>
+          <p><strong>路线 B（米兰+威尼斯+罗马）：</strong>欧洲段全高铁不用折腾安检、深圳直飞能省近 9 小时；但要换 2 次酒店，且必须先查海航 2027 班期有没有开。</p>
+        </div>
+        <div class="decide-card">
+          <h3>📸 拍出来的照片有啥不同？</h3>
+          <p><strong>路线 A：</strong>色彩爆炸的高迪糖果童话风 + 暖阳细沙滩 + 两千年古罗马废墟，冷暖反差极大。</p>
+          <p><strong>路线 B：</strong>哥特纯白尖塔大教堂 + 全世界独一份无车梦幻水城运河 + 古罗马废墟，纯正意式经典拉满。</p>
+        </div>
+        <div class="decide-card">
+          <h3>🛂 自己 DIY 办签证有啥区别？</h3>
+          <p><strong>选 A → 广州西班牙签证中心：</strong>约 ¥781/人，需提供近 6 个月银行流水。</p>
+          <p><strong>选 B → 广州意大利签证中心：</strong>约 ¥810/人，<strong>只要近 3 个月流水、不用存款证明</strong>（材料略轻一丢丢）。</p>
+        </div>
+      </div>
+
+      <details class="drawer" style="margin-top:14px;">
+        <summary><span>❓ 为什么不把巴黎或尼斯放进这两条主线？（附尼斯 5 好 5 差对照）</span><span>点开 ▾</span></summary>
+        <div class="drawer-content">
+          <div class="info-chip-box">
+            <ul>
+              <li><strong>巴黎：</strong>伴侣已明确“地中海沿岸就行，可以不去巴黎”，且 3 月底平均 14℃ 偏冷易阴雨。</li>
+              <li><strong>尼斯：</strong>3 月底海水仅 14–15℃ 下不了水，海滩全是硬鹅卵石；从广州夜航往返单程耗时经常 20–25 小时太亏；去埃兹小镇公交周日停运正好撞上复活节。等以后挑个 5–9 月暖季单独去南法才最舒服。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <div class="cta-row">
+        <span style="font-size:13.5px;color:var(--muted);">💡 看完直接告诉我就行：回复「选 A」或「选 B」，我接着给你们出机酒与签证一步步清单。</span>
+        <a class="cta-btn" href="./playbook.html">去看完整买票 &amp; DIY 办签大手册 →</a>
+      </div>
+    </section>
+  `;
+
+  document.body.dataset.route = state.route;
+  document.getElementById("app").innerHTML = html;
+}
+
+document.getElementById("routeSwitcher").addEventListener("click", e => {
+  const btn = e.target.closest("[data-route]");
+  if (!btn) return;
+  state.route = btn.dataset.route;
+  render();
+});
+
+// Per-spot galleries & Carousels + Lightbox
+const spotGalleries = {};
+let lbList = [];
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbTitle = document.getElementById("lbTitle");
+const lbDesc = document.getElementById("lbDesc");
+const lbCounter = document.getElementById("lbCounter");
+
+function showLb() {
+  const list = lbList.length ? lbList : galleryList;
+  const item = list[lbIndex];
+  if (!item) return;
+  lbImg.src = item.src;
+  lbImg.alt = item.title;
+  lbTitle.textContent = item.title;
+  lbDesc.textContent = item.desc;
+  lbCounter.textContent = `${lbIndex + 1} / ${list.length}`;
+}
+function openLb(idx, customList) {
+  lbList = Array.isArray(customList) && customList.length ? customList : galleryList;
+  lbIndex = idx >= 0 && idx < lbList.length ? idx : 0;
+  showLb();
+  lb.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeLb() {
+  lb.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function setCardSlideUI(card, idx, count) {
+  const counter = card.querySelector(".car-counter");
+  if (counter) counter.textContent = `${idx + 1} / ${count}`;
+  card.querySelectorAll(".thumb-btn").forEach((b, i) => {
+    b.classList.toggle("active", i === idx);
+  });
+}
+
+function goToSlide(card, idx) {
+  const track = card && card.querySelector(".carousel-track");
+  if (!track) return;
+  const count = track.children.length || 8;
+  const safeIdx = ((idx % count) + count) % count;
+  track._targetIdx = safeIdx;
+  clearTimeout(track._lockTimer);
+  track._lockTimer = setTimeout(() => { track._targetIdx = null; }, 550);
+  setCardSlideUI(card, safeIdx, count);
+  track.scrollTo({ left: Math.round(safeIdx * track.clientWidth), behavior: "smooth" });
+}
+
+const appEl = document.getElementById("app");
+appEl.addEventListener("click", e => {
+  const navBtn = e.target.closest(".car-nav");
+  if (navBtn) {
+    const card = navBtn.closest(".spot-card");
+    const track = card && card.querySelector(".carousel-track");
+    if (!track) return;
+    const count = track.children.length || 8;
+    const w = track.clientWidth || 1;
+    const cur = track._targetIdx != null ? track._targetIdx : Math.round(track.scrollLeft / w);
+    const delta = navBtn.classList.contains("next") ? 1 : -1;
+    goToSlide(card, cur + delta);
+    return;
+  }
+
+  const thumbBtn = e.target.closest(".thumb-btn");
+  if (thumbBtn) {
+    const card = thumbBtn.closest(".spot-card");
+    goToSlide(card, Number(thumbBtn.dataset.thumbIdx));
+    return;
+  }
+
+  const slide = e.target.closest(".carousel-slide");
+  if (slide) {
+    const spotId = slide.dataset.spotId;
+    const slideIdx = Number(slide.dataset.slideIdx);
+    openLb(slideIdx, spotGalleries[spotId]);
+    return;
+  }
+
+  const el = e.target.closest("[data-lb]");
+  if (el) openLb(Number(el.dataset.lb), galleryList);
+});
+
+appEl.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const slide = e.target.closest(".carousel-slide");
+  if (!slide) return;
+  e.preventDefault();
+  openLb(Number(slide.dataset.slideIdx), spotGalleries[slide.dataset.spotId]);
+});
+
+const clearTrackTarget = e => {
+  const track = e.target.closest && e.target.closest(".carousel-track");
+  if (track) track._targetIdx = null;
+};
+appEl.addEventListener("pointerdown", clearTrackTarget, { passive: true });
+appEl.addEventListener("touchstart", clearTrackTarget, { passive: true });
+appEl.addEventListener("wheel", clearTrackTarget, { passive: true });
+
+appEl.addEventListener("scroll", e => {
+  const track = e.target;
+  if (!track || !track.classList || !track.classList.contains("carousel-track")) return;
+  if (track._rafId) return;
+  track._rafId = requestAnimationFrame(() => {
+    track._rafId = 0;
+    const w = track.clientWidth || 1;
+    const count = track.children.length || 8;
+    if (track._targetIdx != null) {
+      if (Math.abs(track.scrollLeft - track._targetIdx * w) <= 2) {
+        track._targetIdx = null;
+      } else {
+        return;
+      }
+    }
+    const card = track.closest(".spot-card");
+    if (!card) return;
+    const idx = Math.max(0, Math.min(count - 1, Math.round(track.scrollLeft / w)));
+    setCardSlideUI(card, idx, count);
+  });
+}, true);
+
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.getElementById("lbPrev").addEventListener("click", () => {
+  const list = lbList.length ? lbList : galleryList;
+  lbIndex = (lbIndex - 1 + list.length) % list.length;
+  showLb();
+});
+document.getElementById("lbNext").addEventListener("click", () => {
+  const list = lbList.length ? lbList : galleryList;
+  lbIndex = (lbIndex + 1) % list.length;
+  showLb();
+});
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "ArrowLeft") document.getElementById("lbPrev").click();
+  if (e.key === "ArrowRight") document.getElementById("lbNext").click();
+});
+
+render();
+</script>
+</body>
+</html>
