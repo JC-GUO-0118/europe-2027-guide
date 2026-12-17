@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>没去过欧洲？1 张大图看懂 2027 春季 8 晚怎么玩 · 路线 A vs 路线 B</title>
+  <title>没去过欧洲？1 张大图看懂 2027 春季 8 晚怎么玩 · 路线 A vs B vs C</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>" />
   <style>
     :root {
@@ -18,6 +18,8 @@
       --a-soft: #FFF1EB;
       --b: #0F4C81;
       --b-soft: #EDF5FC;
+      --c: #881337;
+      --c-soft: #FFF1F5;
       --free: #15803D;
       --free-soft: #ECFDF5;
       --paid: #C2410C;
@@ -34,7 +36,7 @@
       background: var(--bg); color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       line-height: 1.55;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
     img { display: block; max-width: 100%; }
@@ -77,11 +79,11 @@
 
     /* Big Route Switcher Cards */
     .switcher {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
     }
     .route-pick {
       text-align: left; background: var(--surface); border: 2px solid var(--line);
-      border-radius: var(--radius); padding: 15px 18px; box-shadow: var(--shadow);
+      border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow);
       transition: transform 0.14s ease, border-color 0.14s ease;
       display: flex; flex-direction: column; gap: 6px;
     }
@@ -92,6 +94,9 @@
     .route-pick.active-b {
       border-color: var(--b); background: linear-gradient(180deg, #F3F8FE 0%, #FFFFFF 100%);
     }
+    .route-pick.active-c {
+      border-color: var(--c); background: linear-gradient(180deg, #FFF5F7 0%, #FFFFFF 100%);
+    }
     .pick-top {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
@@ -100,15 +105,18 @@
     }
     .pick-tag.a { background: var(--a); }
     .pick-tag.b { background: var(--b); }
-    .pick-status { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .pick-tag.c { background: var(--c); }
+    .pick-status { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
     .route-pick.active-a .pick-status { color: var(--a); }
     .route-pick.active-b .pick-status { color: var(--b); }
-    .pick-title { font-size: 18px; font-weight: 800; line-height: 1.3; }
-    .pick-sub { font-size: 13px; color: var(--muted); }
+    .route-pick.active-c .pick-status { color: var(--c); }
+    .pick-title { font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .pick-sub { font-size: 12.5px; color: var(--muted); }
 
     /* Main Content Flow */
-    main { padding: 22px 0 60px; display: grid; gap: 26px; }
+    main { padding: 22px 0 60px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
     .block {
+      min-width: 0;
       background: var(--surface); border: 1px solid var(--line);
       border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow);
     }
@@ -179,6 +187,7 @@
     }
     .hero-badge.a { background: rgba(194, 65, 12, 0.92); }
     .hero-badge.b { background: rgba(15, 76, 129, 0.92); }
+    .hero-badge.c { background: rgba(136, 19, 55, 0.92); }
     .city-hero-text h2 {
       margin: 0 0 4px; font-size: clamp(22px, 3vw, 30px); font-weight: 800;
       text-shadow: 0 2px 10px rgba(0,0,0,0.35);
@@ -278,6 +287,10 @@
       border-color: #0F4C81;
       box-shadow: 0 2px 6px rgba(15, 76, 129, 0.28);
     }
+    [data-route="C"] .thumb-btn.active {
+      border-color: #881337;
+      box-shadow: 0 2px 6px rgba(136, 19, 55, 0.28);
+    }
     .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
     @media (max-width: 720px) {
       .spot-grid { grid-template-columns: minmax(0, 1fr); }
@@ -334,6 +347,7 @@
     .top3-box ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; color: #292524; }
 
     details.drawer {
+      min-width: 0;
       border: 1px solid var(--line); border-radius: 12px; background: #FCFBF9; padding: 10px 14px;
     }
     details.drawer summary {
@@ -343,8 +357,9 @@
     details.drawer summary::-webkit-details-marker { display: none; }
     .drawer-content {
       margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
-      display: grid; gap: 12px; font-size: 13px; color: #3F3A36;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 13px; color: #3F3A36; min-width: 0;
     }
+    .drawer-content > * { min-width: 0; }
     .drawer-content h5 { margin: 0 0 6px; font-size: 13.5px; color: var(--ink); }
     .drawer-content ol, .drawer-content ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
     .info-chip-box {
@@ -389,15 +404,61 @@
     .lb-cap h3 { margin: 0 0 4px; font-size: 16px; }
     .lb-cap p { margin: 0; font-size: 13px; color: #D6D3D1; }
 
+    /* 5-Year Historical Weather Block */
+    .wx-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+    .wx-route-card {
+      background: #FCFBF9; border: 1.5px solid var(--line); border-radius: 13px;
+      padding: 13px 14px; display: flex; flex-direction: column; gap: 7px; min-width: 0;
+    }
+    .wx-route-card.active-a { border-color: var(--a); background: #FFF8F4; }
+    .wx-route-card.active-b { border-color: var(--b); background: #F3F8FE; }
+    .wx-route-card.active-c { border-color: var(--c); background: #FFF5F7; }
+    .wx-head-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; }
+    .wx-temp-pill { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--ink); white-space: nowrap; }
+    .wx-bar { height: 11px; border-radius: 999px; overflow: hidden; display: flex; background: #EAE5DC; }
+    .wx-seg.sun { background: #F59E0B; }
+    .wx-seg.cloud { background: #94A3B8; }
+    .wx-seg.light { background: #38BDF8; }
+    .wx-seg.rain { background: #1D4ED8; }
+    .wx-stat-line { font-size: 12.5px; color: var(--ink); line-height: 1.45; }
+    .wx-rain-line { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .wx-legend {
+      display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 12px; color: var(--muted);
+      padding: 8px 12px; background: var(--surface-soft); border-radius: 10px; margin-bottom: 14px; align-items: center;
+    }
+    .wx-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+    .wx-city-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .wx-city-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .wx-city-card {
+      background: #FCFBF9; border: 1px solid var(--line); border-radius: 13px;
+      padding: 13px 15px; display: grid; gap: 8px; min-width: 0;
+    }
+    .wx-year-list { display: grid; gap: 5px; font-size: 12px; color: #3F3A36; }
+    .wx-year-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 5px 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    }
+    .wx-heat-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .wx-heat-table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 3px; font-size: 11px; }
+    .wx-heat-table th { font-weight: 700; color: var(--muted); padding: 2px 3px; text-align: center; }
+    .wx-heat-table td.yr-lbl { font-weight: 800; color: var(--ink); text-align: left; padding-right: 4px; white-space: nowrap; }
+    .wx-cell { border-radius: 6px; padding: 3px 2px; text-align: center; font-weight: 700; line-height: 1.2; }
+    .wx-cell.in-stay { box-shadow: inset 0 0 0 1.5px #1C1917; }
+    .wx-cell.sun { background: #FEF3C7; color: #92400E; }
+    .wx-cell.cloud { background: #E2E8F0; color: #334155; }
+    .wx-cell.light { background: #E0F2FE; color: #0369A1; }
+    .wx-cell.rain { background: #DBEAFE; color: #1E3A8A; }
+
     @media (max-width: 960px) {
+      .switcher, .wx-route-grid, .wx-city-grid, .wx-city-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
       .steps-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .food-grid, .food-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .decide-grid { grid-template-columns: 1fr; }
+      .decide-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
       .wrap { padding: 0 12px; }
-      .switcher, .spot-grid, .top3-grid, .steps-strip { grid-template-columns: 1fr; }
-      .food-grid, .food-grid.cols-3 { grid-template-columns: 1fr; }
+      .switcher, .spot-grid, .top3-grid, .steps-strip { grid-template-columns: minmax(0, 1fr); }
+      .food-grid, .food-grid.cols-3 { grid-template-columns: minmax(0, 1fr); }
       .city-hero { height: 220px; }
       .city-hero-overlay { padding: 13px 14px; }
       .city-inner { padding: 14px 13px 18px; gap: 18px; }
@@ -412,12 +473,12 @@
 <header class="hero-top">
   <div class="wrap">
     <div class="meta-row">
-      <span class="kicker">2026-12-16 核查版 · 大图小字一屏看懂</span>
+      <span class="kicker">2026-12-17 三线对比 + 5 年实测天气版</span>
       <a class="manual-link" href="./playbook.html">定完路线再看完整买票/办签手册 →</a>
     </div>
-    <h1>没去过欧洲？先看大图，1 分钟选出你们想去的路线</h1>
+    <h1>没去过欧洲？先看大图，1 分钟三选一挑出你们想去的路线</h1>
     <p class="subtitle">
-      <strong>时间都帮你们算好了：</strong>2027-03-26（周五）下班后夜航出发 → 在欧洲住满 <strong>8 晚</strong> → 04-04（周日）起飞回国 → 04-05（周一清明节）落地，<strong>周二早 9 点正常上班</strong>。两人各背 7kg 随身背包，不去巴黎。
+      <strong>时间都帮你们算好了：</strong>2027-03-26（周五）下班后夜航出发 → 在欧洲住满 <strong>8 晚</strong>（3/27–4/03）→ 04-04（周日）起飞回国 → 04-05（周一清明节）落地，<strong>周二早 9 点正常上班</strong>。两人各背 7kg 随身背包，覆盖西班牙、意大利、法国三条已核实路线。
     </p>
 
     <div class="switcher" id="routeSwitcher">
@@ -427,7 +488,7 @@
           <span class="pick-status">当前正在看 ✓</span>
         </div>
         <div class="pick-title">巴塞罗那（4 晚）→ 罗马（4 晚）</div>
-        <div class="pick-sub">奇幻高迪彩窗 + 暖阳海边 + 两千年古罗马｜全程只搬 1 次酒店｜广州土航价已查实</div>
+        <div class="pick-sub">奇幻高迪彩窗 + 暖阳海岸 + 古罗马｜搬 1 次酒店｜广州土航 ¥14,160/2人已查实</div>
       </button>
 
       <button class="route-pick" data-route="B" id="btnRouteB">
@@ -436,7 +497,16 @@
           <span class="pick-status">点击切换对比 →</span>
         </div>
         <div class="pick-title">米兰（1 晚）→ 威尼斯（3 晚）→ 罗马（4 晚）</div>
-        <div class="pick-sub">欧洲段全坐高铁零内陆飞机｜大教堂 + 梦幻水城 + 古罗马｜深圳直飞省近 9 小时</div>
+        <div class="pick-sub">欧洲段全高铁零内陆飞｜大教堂 + 无车水城 + 古罗马｜深圳双直飞 ¥11,896/2人已查实</div>
+      </button>
+
+      <button class="route-pick" data-route="C" id="btnRouteC">
+        <div class="pick-top">
+          <span class="pick-tag c">路线 C · 巴黎 + 罗马</span>
+          <span class="pick-status">点击切换对比 →</span>
+        </div>
+        <div class="pick-title">巴黎（4 晚）→ 罗马（4 晚）</div>
+        <div class="pick-sub">浪漫之都 + 千年古罗马｜双直飞拆买 ¥14,999（约 30h）或土航开口 ¥13,934｜搬 1 次酒店</div>
       </button>
     </div>
   </div>
@@ -484,13 +554,28 @@ const ROUTES = {
     trunkGmapUrl: "https://www.google.com/maps/dir/?api=1&origin=Milano+Malpensa+Airport&destination=Leonardo+da+Vinci+International+Airport+Fiumicino&waypoints=Duomo+di+Milano%7CMilano+Centrale%7CVenezia+Santa+Lucia%7CRoma+Termini&travelmode=driving",
     mapHint: "去程：深圳凌晨直飞米兰（海航约 01:45，先查 2027 开售）；故意住米兰首晚避开离境出关排队坑 → 高铁 2.5 小时到威尼斯 → 高铁 3.8 小时到罗马 → 4/5 清晨 05:00 回深圳。",
     steps: [
-      { n:"① 出发", when:"3/27 周六凌晨 01:45", what:"周五晚下班去深圳机场，直飞约 11h 到米兰（先核实海航 2027 开售）", img:"./assets/mil_scenery_1.jpg" },
+      { n:"① 出发", when:"3/27 周六凌晨 01:45", what:"周五晚下班去深圳机场，海航直飞米兰（¥11,896/2人已查实）", img:"./assets/mil_scenery_1.jpg" },
       { n:"② 第一站", when:"3/27（住 1 晚缓冲）", what:"米兰｜清晨入关不慌！看大教堂登顶、长廊，晚上运河边吃顿好的", img:"./assets/mil_landmark_1.jpg" },
       { n:"③ 第二站", when:"3/28–3/31（住 3 晚）", what:"坐高铁 2h30 直抵威尼斯主岛｜全城无汽车，坐船逛彩色岛与圣马可", img:"./assets/ven_scenery_1.jpg" },
       { n:"④ 第三站", when:"3/31–4/04（住 4 晚）", what:"再坐高铁 3h50 南下罗马｜零内陆飞不受廉航尺寸卡壳", img:"./assets/rom_landmark_1.jpg" },
-      { n:"⑤ 回家", when:"4/05 周一清晨 05:00", what:"4/4 周日上午离境直飞深圳（若海航停售则自动切「巴塞罗那4+威尼斯4」）", img:"./assets/ven_scenery_2.jpg" }
+      { n:"⑤ 回家", when:"4/05 周一清晨 05:00", what:"4/4 周日上午离境直飞深圳（若需备选可切换巴塞罗那 4 + 威尼斯 4）", img:"./assets/ven_scenery_2.jpg" }
     ],
     cityKeys: ["mil", "ven", "rom"]
+  },
+  C: {
+    name: "路线 C（巴黎 4 晚 + 罗马 4 晚）",
+    mapMode: "C",
+    trunkGmapLabel: "📍 在 Google Maps 看巴黎核心线路图 ↗",
+    trunkGmapUrl: "https://www.google.com/maps/dir/?api=1&origin=Notre-Dame+de+Paris&destination=Eiffel+Tower+Paris&waypoints=Louvre+Museum+Paris%7CArc+de+Triomphe+Paris&travelmode=walking",
+    mapHint: "去程可买南航直飞巴黎 + 回程海航罗马直飞深圳（拆买合计 ¥14,999，纯交通约 30h），或土航广州一票开口（¥13,934–14,094）；中程巴黎飞罗马 2h06；全程仅搬 1 次酒店。",
+    steps: [
+      { n:"① 出发", when:"3/26 晚 / 3/27 00:50", what:"广州直飞巴黎（拆买南航+海航 ¥14,999/2人，或土航广州开口 ¥13,934–14,094）", img:"./assets/par_scenery_1.jpg" },
+      { n:"② 第一站", when:"3/27–3/31（住 4 晚）", what:"巴黎｜放前半程躲开 4/4 马拉松封路！铁塔、卢浮宫、奥赛与凡尔赛", img:"./assets/par_landmark_1.jpg" },
+      { n:"③ 换城", when:"3/31 周三上午", what:"飞 2h06 去罗马（选 ITA 意航 / easyJet 加头顶包 / Transavia 避 20cm 罚款）", img:"./assets/rom_scenery_1.jpg" },
+      { n:"④ 第二站", when:"3/31–4/04（住 4 晚）", what:"罗马｜3/31 后入城已避梵蒂冈复活节闭馆，看斗兽场、万神殿与许愿池", img:"./assets/rom_landmark_1.jpg" },
+      { n:"⑤ 回家", when:"4/05 周一 05:00/16:50", what:"4/4 上午 11:20 罗马直飞深圳（05:00 落地）；或土航 20:00 飞、次日 16:50 回广州", img:"./assets/rom_landmark_2.jpg" }
+    ],
+    cityKeys: ["par", "rom"]
   }
 };
 
@@ -639,14 +724,15 @@ const CITIES = {
   rom: {
     titleA: "第 2 站：罗马（意大利）· 住 4 晚",
     titleB: "第 3 站：罗马（意大利）· 住 4 晚",
-    subtitle: "两千年露天古罗马历史首都｜两条线都在 3/31 之后进罗马，正好躲开复活节梵蒂冈闭馆，18℃ 暴走超爽",
+    titleC: "第 2 站：罗马（意大利）· 住 4 晚",
+    subtitle: "两千年露天古罗马历史首都｜三条线都在 3/31 之后进罗马，正好躲开复活节梵蒂冈闭馆，17–18℃ 暴走超爽",
     heroImg: "./assets/rom_landmark_1.jpg",
     purpose: "大家大老远飞来罗马干三件事：① 亲眼站到两千年斗兽场、万神殿与梵蒂冈艺术殿堂面前震撼一下；② 在紧凑老城里不用倒车，靠双脚半天串完三四座世界地标；③ 吃正宗不加奶油的罗马培根蛋酱意面和手工冰淇淋。",
     days: [
       { d:"3/31（周三 晚）", text:"抵达罗马安顿后夜逛纳沃纳广场 → 万神殿外观 → 22:00 后看免票清净的许愿池", url:"https://www.google.com/maps/dir/?api=1&origin=Piazza+Navona+Rome&destination=Trevi+Fountain+Rome&waypoints=Pantheon+Rome&travelmode=walking" },
       { d:"4/01（周四）", text:"09:00 早场斗兽场 + 古罗马广场 → 傍晚去街对面高坡栏杆免门票拍斗兽场夕阳", url:"https://www.google.com/maps/dir/?api=1&origin=Colosseum+Rome&destination=Via+Nicola+Salvi+Rome&waypoints=Roman+Forum+Rome&travelmode=walking" },
       { d:"4/02（五）", text:"09:00 梵蒂冈博物馆+西斯廷 → 下午圣天使桥拍日落蓝调倒影 → 晚吃 Armando 意面", url:"https://www.google.com/maps/dir/?api=1&origin=Vatican+Museums&destination=Armando+al+Pantheon+Rome&waypoints=Ponte+Sant+Angelo+Rome&travelmode=walking" },
-      { d:"4/03（六）& 4/04（周日走）", text:"周六 07:30 圣彼得大教堂登顶 → 万神殿(€7) → 西班牙阶梯日落｜周日避开免费日长队，逛老街午后去机场退税回家", url:"https://www.google.com/maps/dir/?api=1&origin=St+Peter+s+Basilica+Vatican&destination=Terrazza+del+Pincio+Rome&waypoints=Pantheon+Rome%7CSpanish+Steps+Rome&travelmode=walking" }
+      { d:"4/03（六）& 4/04（周日走）", text:"周六 07:30 圣彼得大教堂登顶 → 万神殿(€7) → 西班牙阶梯日落｜周日 4/04 避免费日长队：搭海航 11:20 直飞深圳须 08:20 前到机场退税；搭土航 20:00 飞则上午逛老街午后去机场", url:"https://www.google.com/maps/dir/?api=1&origin=St+Peter+s+Basilica+Vatican&destination=Terrazza+del+Pincio+Rome&waypoints=Pantheon+Rome%7CSpanish+Steps+Rome&travelmode=walking" }
     ],
     spots: [
       { id:"rom_colosseum", img:"./assets/spots/rom_colosseum_1.jpg", name:"罗马斗兽场", price:"收费 €18（地下/地板 €24）", free:false, tag:"人类奇观", goal:"走进两千年前容纳数万观众的角斗士石拱大竞技场，傍晚在北侧天桥坡道拍暖橘夕阳大片", hours:"每日 08:30–19:15（夏令时后，18:15 止入）", warn:"地下层提前 30 天卡点抢、地板提前 7 天；4/04 首周日虽免费但会排 2–3 小时绝别那天去" },
@@ -656,7 +742,7 @@ const CITIES = {
       { id:"rom_trevi", img:"./assets/spots/rom_trevi_1.jpg", name:"特雷维许愿池", price:"免费（白天池边 €2 · 晚10/早9前免）", free:true, tag:"卡点省钱免挤", goal:"《罗马假日》同款巴洛克海神大喷泉，晚上蓝绿灯打出来配夜色最梦幻", hours:"收费下池周二–日 09:00–22:00｜周一/五 11:30–22:00（只刷卡）", warn:"重要新规：白天近距离下池台阶要收 €2！晚 22:00 后或早 09:00 前去既免钱又没密集人头" },
       { id:"rom_santangelo", img:"./assets/spots/rom_santangelo_1.jpg", name:"圣天使桥 & 台伯河日落", price:"桥面免费", free:true, tag:"最佳蓝调机位", goal:"桥上 10 座白色大理石天使雕像配河水倒影，镜头直接对准远方圣彼得金色穹顶", hours:"全天免费开放", warn:"日落后 20 分钟蓝调时刻最绝，完全不用花门票钱" },
       { id:"rom_navona", img:"./assets/spots/rom_navona_1.jpg", name:"纳沃纳广场四河喷泉", price:"免费", free:true, tag:"夜景溜达", goal:"古战车场变成长椭圆热闹广场，看大师级喷泉雕塑配街头小提琴画师", hours:"全天免费开放", warn:"距离万神殿只要走 6 分钟，别在广场正对着的景区露天桌坐着吃正餐（偏贵）" },
-      { id:"rom_trastevere", img:"./assets/spots/rom_trastevere_1.jpg", name:"特拉斯提弗列老街区", price:"免费", free:true, tag:"松弛收尾地", goal:"爬满常春藤的暖黄色老石巷与家庭小餐馆，体验最真切可爱的罗马市井烟火气", hours:"全天免费开放", warn:"4/04 周日全市大景点免费爆堵，最后一天安安心心躲来这里喝咖啡吃冰淇淋再走最聪明" }
+      { id:"rom_trastevere", img:"./assets/spots/rom_trastevere_1.jpg", name:"特拉斯提弗列老街区", price:"免费", free:true, tag:"松弛收尾地", goal:"爬满常春藤的暖黄色老石巷与家庭小餐馆，体验最真切可爱的罗马市井烟火气", hours:"全天免费开放", warn:"4/04 周日全市大景点免费爆堵：选 20:00 晚班机正好上午躲来这喝咖啡收尾；选海航 11:20 早班机则排在 4/02–4/03 晚饭" }
     ],
     foods: [
       { img:"./assets/rom_food_1.jpg", name:"罗马正宗培根蛋酱意面", desc:"不放奶油只用蛋黄、羊奶酪、黑胡椒和焦香猪颊肉挂满面条，鲜香挂壁", meta:"人均 €30–45 · Armando al Pantheon（提前30天订）" },
@@ -672,7 +758,7 @@ const CITIES = {
     topCons: [
       "所有核心馆都极依赖提前抢票且安检队很长（4/04 撞每月免费周日，务必那天只逛街不进大馆）。",
       "许愿池、地铁与斗兽场附近扒手和街头“免排队黄牛/假角斗士”套路多。",
-      "3 月底约四成天数有阵雨；离境只有 7kg 手提包走机场须过安检去「E 区禁区内」办海关盖章退税，建议提前 3 小时到机场。"
+      "3 月底约三成天数有阵雨（近 5 年实测约 32–33%）；离境只有 7kg 手提包走机场须过安检去「E 区禁区内」办海关盖章退税，建议提前 3 小时到机场。"
     ],
     fullDrawer: `
       <div class="info-chip-box">
@@ -681,11 +767,62 @@ const CITIES = {
           <li><strong>完整好评补充：</strong>圣天使城堡常超预期、纳沃纳至万神殿夜间安全又美、Trastevere 河西老区像电影、城市街头免费小喷泉直饮水省买水钱。</li>
           <li><strong>完整差评补充：</strong>圣彼得早饭后安检排 90 分钟起；Termini 火车站南/东暗巷夜里治安观感差；许愿池白天池边收 €2 且挤满自拍杆；2 人 4 晚现场需交城市税 €48–60 现金。</li>
           <li><strong>安全区酒店：</strong>选 Monti、Repubblica 中心或梵蒂冈旁 Prati 区（参考 <code>Ruby Giulia Hotel Rome</code> / <code>Hotel Virgilio</code> / <code>Boutique Hotel Piedra</code>），切忌住 Termini 站后暗巷。</li>
-          <li><strong>退税关键提醒：</strong>因为你们全程不托运（7kg 背包在身上），罗马离境务必**先线上值机 → 过安检与边检进 E 登机禁区 → 再找海关盖章退税**（别在外面大厅白排队）。</li>
+          <li><strong>退税关键提醒：</strong>因为你们全程不托运（7kg 背包在身上），罗马离境务必<strong>先线上值机 → 过安检与边检进 E 登机禁区 → 再找海关盖章退税</strong>（别在外面大厅白排队）。</li>
+        </ul>
+      </div>`
+  },
+
+  par: {
+    titleC: "第 1 站：巴黎（法国）· 住 4 晚",
+    subtitle: "塞纳河畔浪漫之都｜3 月底均高约 14℃、近半天数有雨需备防风伞，把重头戏放前半程躲开 4/4 马拉松封路",
+    heroImg: "./assets/par_landmark_1.jpg",
+    purpose: "大家来巴黎重点看三样：① 埃菲尔铁塔与塞纳河两岸百年城市天际线；② 卢浮宫、奥赛、凡尔赛三大艺术宫殿（严格错开周一/周二闭馆日）；③ 蒙马特与玛黑区街头咖啡馆、现烤可颂和油封鸭。",
+    days: [
+      { d:"Day 1（3/27 周六）", text:"06:40 落地放包 → 巴黎圣母院（免费预约入内）→ 左岸花神咖啡区漫步 → 亚历山大三世桥 → 夏乐宫看铁塔亮灯", url:"https://www.google.com/maps/dir/?api=1&origin=Notre-Dame+de+Paris&destination=Trocadero+Gardens+Paris&waypoints=Cafe+de+Flore+Paris%7CPont+Alexandre+III+Paris&travelmode=walking" },
+      { d:"Day 2（3/28 周日·复活节）", text:"上午凡尔赛宫半日（3 月淡季票仅 €25！周日正常开）→ 15:30 前回市区进奥赛博物馆（周日 18:00 闭馆）→ 傍晚塞纳河日落", url:"https://www.google.com/maps/dir/?api=1&origin=Palace+of+Versailles&destination=Musee+d+Orsay+Paris&travelmode=transit" },
+      { d:"Day 3（3/29 周一·复活节休）", text:"卢浮宫（复活节周一正常开！奥赛与凡尔赛周一闭馆正好避开）→ 杜乐丽花园 → 凯旋门登顶看亮灯", url:"https://www.google.com/maps/dir/?api=1&origin=Louvre+Museum+Paris&destination=Arc+de+Triomphe+Paris&waypoints=Tuileries+Garden+Paris&travelmode=walking" },
+      { d:"Day 4（3/30 周二）", text:"玛黑区孚日广场复古石巷逛街（避卢浮宫周二闭馆）→ 下午蒙马特高地 & 圣心堂俯瞰全城 → 吃油封鸭收官", url:"https://www.google.com/maps/dir/?api=1&origin=Place+des+Vosges+Paris&destination=Sacre-Coeur+Paris&travelmode=transit" }
+    ],
+    spots: [
+      { id:"par_eiffel", img:"./assets/spots/par_eiffel_1.jpg", name:"埃菲尔铁塔 & 夏乐宫广场", price:"广场拍全免费 / 登塔 €15.2–37.7", free:true, tag:"巴黎地标 C 位", goal:"去河对岸夏乐宫平台或战神广场拍铁塔全景，整点亮灯闪烁超震撼", hours:"广场全天｜登塔 09:30–22:45（夏季延长）", warn:"2027-01-11 起登顶电梯涨至 €37.70（二层 €24.10），提前 60 天上官网抢；草坪周边谨防签字募捐骗局" },
+      { id:"par_louvre", img:"./assets/spots/par_louvre_1.jpg", name:"卢浮宫（金字塔与镇馆三宝）", price:"收费 非欧盟 €32", free:false, tag:"世界第 1 艺术殿堂", goal:"看玻璃金字塔光影与蒙娜丽莎、断臂维纳斯、胜利女神三大真迹", hours:"周一/四/六/日 09:00–18:00｜周三/五延至 21:00｜周二闭馆！", warn:"3/29 复活节周一正常开，正好排那天！但 3/30 周二必闭馆，务必提前官网订时段票" },
+      { id:"par_orsay", img:"./assets/spots/par_orsay_1.jpg", name:"奥赛博物馆（车站大钟殿堂）", price:"收费 €16（官网预订）", free:false, tag:"印象派绝美光影", goal:"百年火车站改建的拱顶大厅里看梵高、莫奈真迹，顶楼透过巨型圆钟俯瞰塞纳河", hours:"周二–日 09:30–18:00（周四延至 21:45）｜周一闭馆！", warn:"3/29 周一照常闭馆，务必排在 3/28 周日或 3/30 周二；比卢浮宫逛起来轻松一半" },
+      { id:"par_seine_notredame", img:"./assets/spots/par_seine_notredame_1.jpg", name:"塞纳河左岸 & 巴黎圣母院", price:"主殿免费预约（塔楼 €16）", free:true, tag:"浴火重开必看", goal:"重修开放的哥特大教堂免费入内，沿塞纳河旧书摊漫步穿过最华丽的亚历山大三世桥", hours:"大教堂每日开放（须提前几天官网抢免费时段）", warn:"不要在第三方买“教堂普通入场付费票”——官方主殿完全免费；左岸花神咖啡拍照可坐路边" },
+      { id:"par_montmartre", img:"./assets/spots/par_montmartre_1.jpg", name:"蒙马特高地 & 圣心大教堂", price:"街区与主殿免费", free:true, tag:"山顶白教堂俯瞰", goal:"走石阶穿过老画家广场登上山顶，站在纯白圆顶圣心堂台阶前俯瞰整座巴黎天际线", hours:"每日 06:30–22:30", warn:"山脚草坪楼梯处高频出现黑人强系红绳/手链索钱，双手插兜快步通过别搭话" },
+      { id:"par_arc_champs", img:"./assets/spots/par_arc_champs_1.jpg", name:"凯旋门 & 香榭丽舍大道", price:"街区免费 / 登顶 3 月 €16（4 月 €22）", free:true, tag:"夜景车轨机位", goal:"爬 284 级台阶站在屋顶正中心，360° 看 12 条星形大道和远处闪亮的埃菲尔铁塔", hours:"每日 10:00–22:30", warn:"走地下通道过去，绝不能横穿地面超级大转盘！3 月登顶省 €6" },
+      { id:"par_marais_tuileries", img:"./assets/spots/par_marais_tuileries_1.jpg", name:"玛黑区孚日广场 & 卢森堡花园", price:"全免费", free:true, tag:"法式松弛生活感", goal:"红砖拱廊环绕的巴黎最古老方形广场，加卢森堡公园铁椅晒太阳，体验本地慢生活", hours:"街区全天｜花园约 07:30–日落", warn:"玛黑区周日商铺照常开、街区极安全且精品小店密集（注：蓬皮杜中心闭馆翻修至 2030 年不去）" },
+      { id:"par_versailles", img:"./assets/spots/par_versailles_1.jpg", name:"凡尔赛宫（镜厅与皇家花园）", price:"收费 3 月淡季 €25（4 月起 €35）", free:false, tag:"欧洲宫殿天花板", goal:"看金碧辉煌的镜厅水晶吊灯与望不到头的几何大花园，市区坐 RER C 线约 45 分钟直达", hours:"周二–日 09:00–17:30/18:30｜周一闭馆！", warn:"3/28 周日进正赶上 3 月底淡季 €25 末尾（4/1 涨到 €35）！3/29 周一必闭馆且强制提前抢时段票" }
+    ],
+    foods: [
+      { img:"./assets/par_food_1.jpg", name:"法式现烤牛角可颂 & 咖啡", desc:"清晨街角面包店现出炉黄油起酥可颂配一杯 Café Crème，€3–5 吃出巴黎清晨质感", meta:"人均 €4–8 · 玛黑/左岸社区 Boulangerie" },
+      { img:"./assets/par_food_2.jpg", name:"经典油封鸭 Confit de Canard", desc:"鸭腿慢火油封到外皮脆裂、里面一拨就脱骨，配蒜香烤土豆极其下饭", meta:"人均 €22–38 · 左岸/玛黑老牌 Bistro" },
+      { img:"./assets/par_food_3.jpg", name:"法式肉汁牛排配细薯条", desc:"巴黎小馆国民硬菜，淋上浓香黑椒或草本酱汁配无限续加香脆细薯条", meta:"人均 €25–40 · Le Relais 等经典馆" },
+      { img:"./assets/par_food_4.jpg", name:"马卡龙 & 焦糖炖蛋甜点", desc:"外酥内糯杏仁小圆饼配树莓或开心果夹心，逛累博物馆坐下歇脚刚刚好", meta:"人均 €8–15 · Pierre Hermé / 甜品店" }
+    ],
+    topPros: [
+      "卢浮宫、铁塔、凡尔赛、奥赛每一站都是世界顶流名片，首次去欧洲家人辨识度最高。",
+      "广州南航 CZ347 凌晨直飞巴黎不用半夜转机，拆买搭海航罗马回深圳把路途压到约 30 小时。",
+      "放前半程（3/27–3/31）正好踩中凡尔赛与凯旋门 3 月淡季价，并完美避开 4/4 巴黎马拉松封路。"
+    ],
+    topCons: [
+      "看过去 5 年真实天气，巴黎是三条线里最冷最易阴雨的一站（均温 5–14℃，下雨概率约 42–45%）。",
+      "连逛巴黎三大馆再飞罗马进斗兽场/梵蒂冈，属于连续博物馆暴走，体力和防盗精神绷得最紧。",
+      "法国中心区酒店复活节较贵（样本 €130–230/晚），且拆买两张单程出签前退改各自独立、法签中心收费最高。"
+    ],
+    fullDrawer: `
+      <div class="info-chip-box">
+        <h5>👍👎 巴黎实操底账（避坑 + 办签 + 行李红线）</h5>
+        <ul>
+          <li><strong>复活节与闭馆死卡：</strong>3/29 复活节周一<strong>卢浮宫正常开</strong>，奥赛与凡尔赛照常闭馆；3/30 周二卢浮宫闭馆；蓬皮杜中心闭馆翻修至 2030 年；4/04 第 50 届巴黎马拉松全城封路（放前半程已避开）。</li>
+          <li><strong>安全区酒店：</strong>优先 5/6 区（拉丁区/圣日耳曼）、3/4 区玛黑、9 区歌剧院或 15 区铁塔南侧（避开北站/东站/第 18 区红灯区外围），3 月底安全区三星样本约 €130–230/晚（城市税另备约 €23–34 现金）。</li>
+          <li><strong>机票与 7kg 背包红线：</strong>南航 <code>CZ347</code> 随身限 <strong>8kg（55×40×20cm 卡 20cm 厚）</strong>；巴黎→罗马选 <code>ITA 意航</code>、<code>easyJet</code> 加购大包或 <code>Transavia</code>（避 Vueling 20cm 罚款）。拆买双直飞 ¥14,999（出签后锁更稳）或土航广州一票开口 ¥13,934–14,094。</li>
+          <li><strong>广州法签与官网入口：</strong>走 <code>cn.tlscontact.com</code> 广州中心（天河区华夏路 32 号太平洋金融中心 14 层），约号须先线上预付服务费 €26.48 + 签证费 €90（合计约 <strong>¥860–890/人</strong>），准备 3–6 个月流水。景点官网：<code>ticket.louvre.fr</code>、<code>musee-orsay.fr</code>、<code>chateauversailles.fr</code>、<code>toureiffel.paris</code>、<code>notredamedeparis.fr</code>。</li>
         </ul>
       </div>`
   }
 };
+
+const WEATHER_5Y = {"meta":{"source":"Open-Meteo ERA5 Historical Archive (2022–2026 每年 03-27 至 04-04)","rain_rule":"单日降雨 ≥1.0mm 计为雨天（1.0–4.9mm 小雨/阵雨，≥5.0mm 明显中大雨）；<1.0mm 依日照时长与云量分晴/少云或阴干。"},"routes":{"A":{"name":"路线 A · 巴塞罗那 + 罗马","stats":{"days":45,"sun_pct":69,"cloud_pct":5,"light_pct":13,"rain_pct":13,"wet_pct":26,"dry_pct":74,"avg_tmin":8.7,"avg_tmax":17.5,"avg_wet_days":2.4,"avg_rain_mm":19.1},"years":{"2022":{"wet_days":5,"sun_days":4,"total_mm":62.0,"max_mm":18.9},"2023":{"wet_days":2,"sun_days":7,"total_mm":3.0,"max_mm":1.4},"2024":{"wet_days":2,"sun_days":7,"total_mm":18.2,"max_mm":12.9},"2025":{"wet_days":2,"sun_days":7,"total_mm":8.6,"max_mm":7.1},"2026":{"wet_days":1,"sun_days":6,"total_mm":3.5,"max_mm":1.8}}},"B":{"name":"路线 B · 米兰 + 威尼斯 + 罗马","stats":{"days":45,"sun_pct":60,"cloud_pct":9,"light_pct":9,"rain_pct":22,"wet_pct":31,"dry_pct":69,"avg_tmin":7.7,"avg_tmax":16.5,"avg_wet_days":2.8,"avg_rain_mm":26.4},"years":{"2022":{"wet_days":3,"sun_days":5,"total_mm":41.1,"max_mm":18.5},"2023":{"wet_days":2,"sun_days":6,"total_mm":2.8,"max_mm":1.4},"2024":{"wet_days":4,"sun_days":5,"total_mm":57.3,"max_mm":22.5},"2025":{"wet_days":3,"sun_days":6,"total_mm":24.7,"max_mm":9.2},"2026":{"wet_days":2,"sun_days":5,"total_mm":6.3,"max_mm":3.0}}},"C":{"name":"路线 C · 巴黎 + 罗马","stats":{"days":45,"sun_pct":53,"cloud_pct":9,"light_pct":13,"rain_pct":25,"wet_pct":38,"dry_pct":62,"avg_tmin":7.1,"avg_tmax":16.0,"avg_wet_days":3.4,"avg_rain_mm":25.5},"years":{"2022":{"wet_days":5,"sun_days":4,"total_mm":57.5,"max_mm":18.5},"2023":{"wet_days":3,"sun_days":5,"total_mm":11.1,"max_mm":6.5},"2024":{"wet_days":5,"sun_days":4,"total_mm":35.6,"max_mm":12.9},"2025":{"wet_days":2,"sun_days":7,"total_mm":10.0,"max_mm":7.1},"2026":{"wet_days":2,"sun_days":4,"total_mm":13.2,"max_mm":9.1}}}},"cities":{"bcn":{"name":"巴塞罗那","stay_label":"3/27–3/31（4 晚）","window_stats":{"days":45,"sun_pct":80,"cloud_pct":0,"light_pct":13,"rain_pct":7,"wet_pct":20,"dry_pct":80,"avg_tmin":8.7,"avg_tmax":17.4,"avg_wet_days":1.8,"avg_rain_mm":10.0},"stay_stats":{"days":20,"sun_pct":80,"cloud_pct":0,"light_pct":15,"rain_pct":5,"wet_pct":20,"dry_pct":80,"avg_tmin":9.0,"avg_tmax":17.4,"avg_wet_days":0.8,"avg_rain_mm":5.4},"years":{"2022":{"stay_wet":2,"stay_mm":21.8,"stay_max_mm":18.9,"days":[["03-27",10,20,0.3,"sun",1],["03-28",8,17,0.0,"sun",1],["03-29",9,16,2.6,"light",1],["03-30",11,14,18.9,"rain",1],["03-31",9,14,5.2,"rain",0],["04-01",6,14,0.0,"sun",0],["04-02",5,15,0.2,"sun",0],["04-03",3,7,4.9,"light",0],["04-04",2,13,0.0,"sun",0]]},"2023":{"stay_wet":0,"stay_mm":0.2,"stay_max_mm":0.2,"days":[["03-27",11,17,0.0,"sun",1],["03-28",10,16,0.2,"sun",1],["03-29",11,19,0.0,"sun",1],["03-30",9,20,0.0,"sun",1],["03-31",12,26,0.0,"sun",0],["04-01",12,23,1.8,"light",0],["04-02",9,22,0.0,"sun",0],["04-03",8,18,0.1,"sun",0],["04-04",8,16,0.0,"sun",0]]},"2024":{"stay_wet":1,"stay_mm":3.6,"stay_max_mm":3.5,"days":[["03-27",5,16,0.1,"sun",1],["03-28",14,20,0.0,"sun",1],["03-29",12,19,0.0,"sun",1],["03-30",10,17,3.5,"light",1],["03-31",12,15,8.0,"rain",0],["04-01",9,19,0.1,"sun",0],["04-02",8,16,0.0,"sun",0],["04-03",7,21,0.0,"sun",0],["04-04",8,19,0.0,"sun",0]]},"2025":{"stay_wet":1,"stay_mm":1.2,"stay_max_mm":1.1,"days":[["03-27",8,16,0.1,"sun",1],["03-28",9,17,1.1,"light",1],["03-29",9,17,0.0,"sun",1],["03-30",7,19,0.0,"sun",1],["03-31",8,17,0.0,"sun",0],["04-01",8,18,0.0,"sun",0],["04-02",12,15,2.1,"light",0],["04-03",11,17,0.1,"sun",0],["04-04",14,18,0.0,"sun",0]]},"2026":{"stay_wet":0,"stay_mm":0.2,"stay_max_mm":0.1,"days":[["03-27",8,15,0.0,"sun",1],["03-28",6,18,0.1,"sun",1],["03-29",8,16,0.1,"sun",1],["03-30",4,21,0.0,"sun",1],["03-31",9,17,0.0,"sun",0],["04-01",8,18,0.2,"sun",0],["04-02",9,19,0.2,"sun",0],["04-03",7,18,0.0,"sun",0],["04-04",8,20,0.0,"sun",0]]}}},"rom":{"name":"罗马","stay_label":"3/31–4/04（4 晚）","window_stats":{"days":45,"sun_pct":60,"cloud_pct":7,"light_pct":15,"rain_pct":18,"wet_pct":33,"dry_pct":67,"avg_tmin":8.3,"avg_tmax":17.5,"avg_wet_days":3.0,"avg_rain_mm":24.7},"stay_stats":{"days":25,"sun_pct":60,"cloud_pct":8,"light_pct":12,"rain_pct":20,"wet_pct":32,"dry_pct":68,"avg_tmin":8.4,"avg_tmax":17.5,"avg_wet_days":1.6,"avg_rain_mm":13.7},"years":{"2022":{"stay_wet":3,"stay_mm":40.2,"stay_max_mm":18.5,"days":[["03-27",9,24,0.0,"sun",0],["03-28",9,20,0.0,"sun",0],["03-29",7,20,0.0,"sun",0],["03-30",10,16,16.9,"rain",0],["03-31",12,16,18.5,"rain",1],["04-01",9,15,7.5,"rain",1],["04-02",4,10,12.6,"rain",1],["04-03",3,12,0.7,"sun",1],["04-04",6,15,0.9,"sun",1]]},"2023":{"stay_wet":2,"stay_mm":2.8,"stay_max_mm":1.4,"days":[["03-27",7,16,10.4,"rain",0],["03-28",5,16,0.0,"sun",0],["03-29",4,16,0.0,"sun",0],["03-30",9,18,0.0,"sun",0],["03-31",11,18,0.0,"sun",1],["04-01",9,17,0.2,"sun",1],["04-02",7,18,1.2,"light",1],["04-03",8,18,0.0,"sun",1],["04-04",7,16,1.4,"light",1]]},"2024":{"stay_wet":1,"stay_mm":14.6,"stay_max_mm":12.9,"days":[["03-27",9,14,14.4,"rain",0],["03-28",10,18,2.0,"light",0],["03-29",14,22,0.0,"sun",0],["03-30",13,22,0.1,"sun",0],["03-31",16,21,0.7,"sun",1],["04-01",11,21,12.9,"rain",1],["04-02",10,18,0.9,"sun",1],["04-03",9,19,0.0,"sun",1],["04-04",8,19,0.1,"sun",1]]},"2025":{"stay_wet":1,"stay_mm":7.4,"stay_max_mm":7.1,"days":[["03-27",8,16,0.6,"cloud",0],["03-28",9,14,4.3,"light",0],["03-29",9,15,3.5,"light",0],["03-30",10,20,0.5,"sun",0],["03-31",9,19,7.1,"rain",1],["04-01",8,14,0.3,"sun",1],["04-02",7,19,0.0,"sun",1],["04-03",9,20,0.0,"sun",1],["04-04",8,20,0.0,"sun",1]]},"2026":{"stay_wet":1,"stay_mm":3.3,"stay_max_mm":1.8,"days":[["03-27",5,13,0.1,"sun",0],["03-28",6,17,0.0,"sun",0],["03-29",4,17,0.0,"sun",0],["03-30",6,17,2.2,"light",0],["03-31",7,14,0.2,"cloud",1],["04-01",8,16,0.4,"cloud",1],["04-02",8,15,1.8,"light",1],["04-03",10,21,0.9,"sun",1],["04-04",7,24,0.0,"sun",1]]}}},"mil":{"name":"米兰","stay_label":"3/27（1 晚）","window_stats":{"days":45,"sun_pct":62,"cloud_pct":7,"light_pct":16,"rain_pct":15,"wet_pct":31,"dry_pct":69,"avg_tmin":6.8,"avg_tmax":16.5,"avg_wet_days":2.8,"avg_rain_mm":27.1},"stay_stats":{"days":5,"sun_pct":80,"cloud_pct":0,"light_pct":0,"rain_pct":20,"wet_pct":20,"dry_pct":80,"avg_tmin":6.0,"avg_tmax":16.4,"avg_wet_days":0.2,"avg_rain_mm":4.5},"years":{"2022":{"stay_wet":0,"stay_mm":0.0,"stay_max_mm":0.0,"days":[["03-27",5,21,0.0,"sun",1],["03-28",4,21,0.0,"sun",0],["03-29",6,18,0.0,"sun",0],["03-30",9,12,2.2,"light",0],["03-31",9,15,8.7,"rain",0],["04-01",7,14,16.7,"rain",0],["04-02",3,9,0.5,"cloud",0],["04-03",2,10,3.3,"light",0],["04-04",4,12,1.5,"light",0]]},"2023":{"stay_wet":0,"stay_mm":0.0,"stay_max_mm":0.0,"days":[["03-27",6,17,0.0,"sun",1],["03-28",3,16,0.0,"sun",0],["03-29",5,18,0.0,"sun",0],["03-30",9,16,0.5,"cloud",0],["03-31",7,14,2.5,"light",0],["04-01",7,20,0.0,"sun",0],["04-02",7,18,0.4,"sun",0],["04-03",6,18,0.7,"sun",0],["04-04",5,13,0.0,"sun",0]]},"2024":{"stay_wet":1,"stay_mm":22.5,"stay_max_mm":22.5,"days":[["03-27",6,10,22.5,"rain",1],["03-28",4,10,6.9,"rain",0],["03-29",8,15,4.5,"light",0],["03-30",9,18,11.1,"rain",0],["03-31",10,16,34.9,"rain",0],["04-01",6,17,13.5,"rain",0],["04-02",5,18,0.1,"sun",0],["04-03",7,14,3.6,"light",0],["04-04",6,18,0.0,"sun",0]]},"2025":{"stay_wet":0,"stay_mm":0.0,"stay_max_mm":0.0,"days":[["03-27",8,19,0.0,"sun",1],["03-28",9,18,0.0,"sun",0],["03-29",10,15,1.3,"light",0],["03-30",8,20,0.0,"sun",0],["03-31",10,19,0.0,"sun",0],["04-01",7,16,0.0,"sun",0],["04-02",10,16,0.2,"sun",0],["04-03",7,19,0.0,"sun",0],["04-04",10,20,0.0,"sun",0]]},"2026":{"stay_wet":0,"stay_mm":0.0,"stay_max_mm":0.0,"days":[["03-27",5,15,0.0,"sun",1],["03-28",4,16,0.0,"sun",0],["03-29",9,18,0.0,"sun",0],["03-30",6,19,0.0,"sun",0],["03-31",8,15,0.1,"sun",0],["04-01",6,15,0.0,"cloud",0],["04-02",6,18,0.0,"sun",0],["04-03",10,22,0.0,"sun",0],["04-04",9,22,0.0,"sun",0]]}}},"ven":{"name":"威尼斯","stay_label":"3/28–3/31（3 晚）","window_stats":{"days":45,"sun_pct":53,"cloud_pct":11,"light_pct":16,"rain_pct":20,"wet_pct":36,"dry_pct":64,"avg_tmin":7.3,"avg_tmax":15.3,"avg_wet_days":3.2,"avg_rain_mm":26.3},"stay_stats":{"days":15,"sun_pct":53,"cloud_pct":13,"light_pct":7,"rain_pct":27,"wet_pct":34,"dry_pct":66,"avg_tmin":7.0,"avg_tmax":15.0,"avg_wet_days":1.0,"avg_rain_mm":8.3},"years":{"2022":{"stay_wet":0,"stay_mm":0.9,"stay_max_mm":0.9,"days":[["03-27",5,16,0.0,"sun",0],["03-28",4,16,0.0,"sun",1],["03-29",8,13,0.0,"sun",1],["03-30",8,13,0.9,"cloud",1],["03-31",7,12,21.2,"rain",0],["04-01",7,14,6.1,"rain",0],["04-02",6,10,0.8,"cloud",0],["04-03",4,11,0.1,"sun",0],["04-04",5,11,0.3,"sun",0]]},"2023":{"stay_wet":0,"stay_mm":0.0,"stay_max_mm":0.0,"days":[["03-27",7,16,2.0,"light",0],["03-28",3,15,0.0,"sun",1],["03-29",6,15,0.0,"sun",1],["03-30",8,14,0.0,"cloud",1],["03-31",10,15,1.3,"light",0],["04-01",8,15,0.0,"sun",0],["04-02",9,17,1.6,"light",0],["04-03",7,14,0.0,"sun",0],["04-04",6,10,0.0,"sun",0]]},"2024":{"stay_wet":2,"stay_mm":20.2,"stay_max_mm":12.5,"days":[["03-27",8,14,24.2,"rain",0],["03-28",6,11,12.5,"rain",1],["03-29",5,17,0.0,"sun",1],["03-30",11,17,7.7,"rain",1],["03-31",12,17,13.9,"rain",0],["04-01",9,15,9.9,"rain",0],["04-02",8,17,0.7,"sun",0],["04-03",7,16,0.7,"cloud",0],["04-04",6,17,0.0,"sun",0]]},"2025":{"stay_wet":2,"stay_mm":17.3,"stay_max_mm":9.2,"days":[["03-27",10,19,1.2,"light",0],["03-28",10,16,7.9,"rain",1],["03-29",10,14,9.2,"rain",1],["03-30",10,18,0.2,"sun",1],["03-31",8,16,2.7,"light",0],["04-01",7,16,0.1,"sun",0],["04-02",11,18,2.9,"light",0],["04-03",10,18,0.0,"sun",0],["04-04",8,19,0.0,"sun",0]]},"2026":{"stay_wet":1,"stay_mm":3.0,"stay_max_mm":3.0,"days":[["03-27",6,14,0.3,"cloud",0],["03-28",3,16,0.0,"sun",1],["03-29",7,16,0.0,"sun",1],["03-30",6,14,3.0,"light",1],["03-31",5,15,0.1,"sun",0],["04-01",8,16,0.0,"sun",0],["04-02",8,17,0.0,"sun",0],["04-03",7,19,0.0,"sun",0],["04-04",7,17,0.0,"sun",0]]}}},"par":{"name":"巴黎","stay_label":"3/27–3/31（4 晚）","window_stats":{"days":45,"sun_pct":42,"cloud_pct":16,"light_pct":22,"rain_pct":20,"wet_pct":42,"dry_pct":58,"avg_tmin":5.5,"avg_tmax":13.6,"avg_wet_days":3.8,"avg_rain_mm":22.2},"stay_stats":{"days":20,"sun_pct":45,"cloud_pct":10,"light_pct":15,"rain_pct":30,"wet_pct":45,"dry_pct":55,"avg_tmin":5.4,"avg_tmax":14.1,"avg_wet_days":1.8,"avg_rain_mm":11.8},"years":{"2022":{"stay_wet":2,"stay_mm":17.3,"stay_max_mm":10.2,"days":[["03-27",5,20,0.0,"sun",1],["03-28",4,20,0.0,"sun",1],["03-29",9,18,10.2,"rain",1],["03-30",6,14,7.1,"rain",1],["03-31",2,8,0.9,"cloud",0],["04-01",1,4,3.5,"light",0],["04-02",0,7,0.0,"sun",0],["04-03",-1,8,0.0,"sun",0],["04-04",-1,10,0.4,"cloud",0]]},"2023":{"stay_wet":1,"stay_mm":8.3,"stay_max_mm":6.5,"days":[["03-27",3,10,0.0,"sun",1],["03-28",3,11,0.9,"cloud",1],["03-29",9,20,0.9,"sun",1],["03-30",12,16,6.5,"rain",1],["03-31",10,15,6.7,"rain",0],["04-01",9,13,2.5,"light",0],["04-02",7,10,0.5,"cloud",0],["04-03",3,12,0.0,"sun",0],["04-04",0,11,0.0,"sun",0]]},"2024":{"stay_wet":4,"stay_mm":21.0,"stay_max_mm":11.1,"days":[["03-27",5,13,1.2,"light",1],["03-28",6,12,2.7,"light",1],["03-29",8,14,6.0,"rain",1],["03-30",6,12,11.1,"rain",1],["03-31",6,14,4.3,"light",0],["04-01",6,14,4.4,"light",0],["04-02",8,14,0.9,"sun",0],["04-03",10,16,7.6,"rain",0],["04-04",12,18,13.3,"rain",0]]},"2025":{"stay_wet":1,"stay_mm":2.6,"stay_max_mm":2.1,"days":[["03-27",4,15,0.0,"sun",1],["03-28",4,13,2.1,"light",1],["03-29",6,13,0.4,"sun",1],["03-30",6,16,0.1,"sun",1],["03-31",5,14,0.0,"sun",0],["04-01",5,14,0.0,"sun",0],["04-02",7,17,0.0,"sun",0],["04-03",8,20,0.0,"sun",0],["04-04",11,23,0.1,"sun",0]]},"2026":{"stay_wet":1,"stay_mm":9.9,"stay_max_mm":9.1,"days":[["03-27",0,10,0.6,"cloud",1],["03-28",4,11,9.1,"rain",1],["03-29",2,11,0.0,"sun",1],["03-30",6,12,0.2,"sun",1],["03-31",5,11,0.6,"cloud",0],["04-01",8,12,2.9,"light",0],["04-02",5,14,1.2,"light",0],["04-03",3,14,0.6,"cloud",0],["04-04",12,18,1.5,"light",0]]}}}}};
 
 let state = { route: "A" };
 let galleryList = [];
@@ -698,6 +835,7 @@ function esc(s) {
 function buildSVGMap(routeKey) {
   const showA = routeKey === "A";
   const showB = routeKey === "B";
+  const showC = routeKey === "C";
   return `
     <svg class="map-svg" viewBox="30 20 840 580" role="img" aria-label="路线示意地图">
       <defs>
@@ -707,6 +845,9 @@ function buildSVGMap(routeKey) {
         </marker>
         <marker id="arrowB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0F4C81" />
+        </marker>
+        <marker id="arrowC" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#881337" />
         </marker>
       </defs>
       <g clip-path="url(#mapClip)">
@@ -737,10 +878,22 @@ function buildSVGMap(routeKey) {
           <text x="787" y="281" text-anchor="middle" font-size="12" font-weight="700" fill="#0F4C81">🚄 高铁 3h50</text>
         </g>
 
+        <g opacity="${showC ? 1 : 0.14}">
+          <path d="M 235.0,62.0 Q 435,235 701.8,395.5" fill="none" stroke="#881337" stroke-width="4.5" stroke-dasharray="9 6" marker-end="url(#arrowC)" />
+          <rect x="342" y="208" width="206" height="27" rx="13.5" fill="#FFF1F5" stroke="#881337" stroke-width="1.4" />
+          <text x="445" y="226" text-anchor="middle" font-size="12.5" font-weight="700" fill="#881337">✈ 空中直飞 2h06（换城 1 次）</text>
+        </g>
+
         <g transform="translate(206.3,429.6)" opacity="${showA ? 1 : 0.25}">
           <circle r="10.5" fill="#C2410C" stroke="#FFFFFF" stroke-width="3" />
           <rect x="-78" y="-42" width="156" height="28" rx="8" fill="#C2410C" />
           <text x="0" y="-23" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">① 巴塞罗那（4 晚）</text>
+        </g>
+
+        <g transform="translate(235.0,62.0)" opacity="${showC ? 1 : 0.25}">
+          <circle r="10.5" fill="#881337" stroke="#FFFFFF" stroke-width="3" />
+          <rect x="18" y="-14" width="144" height="28" rx="8" fill="#881337" />
+          <text x="90" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">① 巴黎（4 晚）</text>
         </g>
 
         <g transform="translate(543.1,160.8)" opacity="${showB ? 1 : 0.25}">
@@ -765,6 +918,116 @@ function buildSVGMap(routeKey) {
   `;
 }
 
+function renderWeatherSection(routeKey) {
+  const keys = ["A", "B", "C"];
+  const routeCardsHtml = keys.map(k => {
+    const rw = WEATHER_5Y.routes[k];
+    const st = rw.stats;
+    const isAct = k === routeKey;
+    const yrSummary = ["2022", "2023", "2024", "2025", "2026"].map(y => {
+      const yd = rw.years[y];
+      return `${y.slice(2)}年${yd.wet_days}天(${yd.total_mm}mm)`;
+    }).join(" · ");
+    return `
+      <div class="wx-route-card ${isAct ? "active-" + k.toLowerCase() : ""}">
+        <div class="wx-head-row">
+          <span>${esc(rw.name)}${isAct ? " ✓" : ""}</span>
+          <span class="wx-temp-pill">${st.avg_tmin}–${st.avg_tmax}℃</span>
+        </div>
+        <div class="wx-bar" role="img" aria-label="晴雨比例：晴${st.sun_pct}% 阴${st.cloud_pct}% 小雨${st.light_pct}% 中大雨${st.rain_pct}%">
+          <div class="wx-seg sun" style="width:${st.sun_pct}%"></div>
+          <div class="wx-seg cloud" style="width:${st.cloud_pct}%"></div>
+          <div class="wx-seg light" style="width:${st.light_pct}%"></div>
+          <div class="wx-seg rain" style="width:${st.rain_pct}%"></div>
+        </div>
+        <div class="wx-stat-line">
+          <strong>无雨 ${st.dry_pct}%</strong>（纯晴 ${st.sun_pct}%+阴干 ${st.cloud_pct}%）｜ <strong>有雨 ${st.wet_pct}%</strong>（小雨 ${st.light_pct}%+中大雨 ${st.rain_pct}%）
+        </div>
+        <div class="wx-rain-line">
+          9 天平均下 <strong>${st.avg_wet_days} 天</strong> · 累计约 <strong>${st.avg_rain_mm}mm</strong><br>
+          <span>近 5 年实测：${esc(yrSummary)}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const curCities = ROUTES[routeKey].cityKeys;
+  const cityCardsHtml = curCities.map(ck => {
+    const cw = WEATHER_5Y.cities[ck];
+    const ws = cw.window_stats;
+    const ss = cw.stay_stats;
+    const yearRows = ["2022", "2023", "2024", "2025", "2026"].map(y => {
+      const yd = cw.years[y];
+      return `
+        <div class="wx-year-row">
+          <span><strong>${y}</strong>（${esc(cw.stay_label)}）</span>
+          <span>下雨 <strong>${yd.stay_wet} 天</strong> · 累计 <strong>${yd.stay_mm}mm</strong>（单日最高 ${yd.stay_max_mm}mm）</span>
+        </div>
+      `;
+    }).join("");
+
+    const headDates = cw.years["2026"].days.map(d => `<th>${esc(d[0])}</th>`).join("");
+    const heatRows = ["2022", "2023", "2024", "2025", "2026"].map(y => {
+      const cells = cw.years[y].days.map(d => {
+        const [mmdd, tmin, tmax, rainMm, cat, inStay] = d;
+        const icon = cat === "sun" ? "☀" : (cat === "cloud" ? "☁" : (cat === "light" ? "🌦" : "🌧"));
+        const txt = rainMm >= 1.0 ? `${icon}${rainMm}mm` : `${icon}${tmax}°`;
+        const tip = `${y}-${mmdd}：${tmin}~${tmax}℃，降雨 ${rainMm}mm${inStay ? "（本线实住期）" : ""}`;
+        return `<td><div class="wx-cell ${cat}${inStay ? " in-stay" : ""}" title="${esc(tip)}">${txt}</div></td>`;
+      }).join("");
+      return `<tr><td class="yr-lbl">${y}</td>${cells}</tr>`;
+    }).join("");
+
+    return `
+      <div class="wx-city-card">
+        <div class="wx-head-row">
+          <span>📍 ${esc(cw.name)} · ${esc(cw.stay_label)}</span>
+          <span class="wx-temp-pill">实住均温 ${ss.avg_tmin}–${ss.avg_tmax}℃</span>
+        </div>
+        <div class="wx-bar">
+          <div class="wx-seg sun" style="width:${ws.sun_pct}%"></div>
+          <div class="wx-seg cloud" style="width:${ws.cloud_pct}%"></div>
+          <div class="wx-seg light" style="width:${ws.light_pct}%"></div>
+          <div class="wx-seg rain" style="width:${ws.rain_pct}%"></div>
+        </div>
+        <div class="wx-stat-line">
+          同窗 45 天：晴 <strong>${ws.sun_pct}%</strong> · 阴干 ${ws.cloud_pct}% · 下雨 <strong>${ws.wet_pct}%</strong>｜实住段年均下 <strong>${ss.avg_wet_days} 天（${ss.avg_rain_mm}mm）</strong>
+        </div>
+        <div class="wx-year-list">${yearRows}</div>
+        <details class="drawer">
+          <summary><span>📅 展开看 ${esc(cw.name)} 2022–2026 逐日实测（黑框=本线实住日）</span><span>点开 ▾</span></summary>
+          <div class="drawer-content">
+            <div class="wx-heat-wrap">
+              <table class="wx-heat-table">
+                <thead><tr><th>年份</th>${headDates}</tr></thead>
+                <tbody>${heatRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <section class="block" id="weather5y">
+      <div class="block-head">
+        <h2>🌦️ 过去 5 年同日期真实天气概率（2022–2026 每年 3/27–4/04 实测）</h2>
+        <span>先看 9 天晴雨大概率，再看往年实住期真下多少毫米</span>
+      </div>
+      <div class="wx-route-grid">${routeCardsHtml}</div>
+      <div class="wx-legend">
+        <span><i class="wx-dot" style="background:#F59E0B"></i>晴/少云无雨</span>
+        <span><i class="wx-dot" style="background:#94A3B8"></i>阴天无雨(&lt;1mm)</span>
+        <span><i class="wx-dot" style="background:#38BDF8"></i>小雨/阵雨(1–4.9mm 带伞无碍)</span>
+        <span><i class="wx-dot" style="background:#1D4ED8"></i>明显中大雨(≥5mm 备防雨外套)</span>
+        <span style="margin-left:auto;">数据源：${esc(WEATHER_5Y.meta.source)}</span>
+      </div>
+      <div class="wx-city-grid ${curCities.length === 3 ? "cols-3" : ""}">${cityCardsHtml}</div>
+    </section>
+  `;
+}
+
 function registerImg(src, title, desc) {
   const idx = galleryList.length;
   galleryList.push({ src, title, desc });
@@ -773,9 +1036,9 @@ function registerImg(src, title, desc) {
 
 function renderCitySection(key, routeKey) {
   const c = CITIES[key];
-  const heroTitle = routeKey === "A" ? (c.titleA || c.titleB) : (c.titleB || c.titleA);
+  const heroTitle = c["title" + routeKey] || c.titleA || c.titleB || c.titleC;
   const heroIdx = registerImg(c.heroImg, heroTitle, c.subtitle);
-  const routeBadgeCls = routeKey === "A" ? "a" : "b";
+  const routeBadgeCls = routeKey.toLowerCase();
 
   const spotsHtml = c.spots.map(s => {
     const imgs = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `./assets/spots/${s.id}_${n}.jpg`);
@@ -840,7 +1103,7 @@ function renderCitySection(key, routeKey) {
         <img src="${c.heroImg}" alt="${esc(heroTitle)}" loading="eager" />
         <div class="city-hero-overlay">
           <div class="city-pill-row">
-            <span class="hero-badge ${routeBadgeCls}">${routeKey === "A" ? "路线 A 站点" : "路线 B 站点"}</span>
+            <span class="hero-badge ${routeBadgeCls}">路线 ${routeKey} 站点</span>
             <span class="hero-badge">点击大图可全屏放大 ↗</span>
           </div>
           <div class="city-hero-text">
@@ -910,8 +1173,10 @@ function render() {
 
   document.getElementById("btnRouteA").className = "route-pick" + (state.route === "A" ? " active-a" : "");
   document.getElementById("btnRouteB").className = "route-pick" + (state.route === "B" ? " active-b" : "");
+  document.getElementById("btnRouteC").className = "route-pick" + (state.route === "C" ? " active-c" : "");
   document.querySelector("#btnRouteA .pick-status").textContent = state.route === "A" ? "当前正在看 ✓" : "点击切换对比 →";
   document.querySelector("#btnRouteB .pick-status").textContent = state.route === "B" ? "当前正在看 ✓" : "点击切换对比 →";
+  document.querySelector("#btnRouteC .pick-status").textContent = state.route === "C" ? "当前正在看 ✓" : "点击切换对比 →";
 
   const stepsHtml = r.steps.map(s => `
     <div class="step-card">
@@ -926,6 +1191,7 @@ function render() {
     </div>
   `).join("");
 
+  const weatherHtml = renderWeatherSection(state.route);
   const citiesHtml = r.cityKeys.map(k => renderCitySection(k, state.route)).join("");
 
   const html = `
@@ -942,45 +1208,50 @@ function render() {
       </div>
     </section>
 
+    ${weatherHtml}
+
     ${citiesHtml}
 
     <section class="block">
       <div class="block-head">
-        <h2>⚖️ 看完大图，10 秒拍板选 A 还是选 B</h2>
-        <span>两条路线 2 人机酒总估算都在 ¥2.3 万–¥2.8 万，不差太多，核心看你们想要什么体感</span>
+        <h2>⚖️ 看完大图与 5 年天气，10 秒拍板选 A / B / C</h2>
+        <span>三条路线 2 人机+酒总估算都在 ¥2.35 万–¥2.95 万（均控在 3 万内），核心看你们最在乎哪项体感</span>
       </div>
       <div class="decide-grid">
         <div class="decide-card">
           <h3>⏱️ 谁更省心省力？</h3>
-          <p><strong>路线 A（巴塞罗那+罗马）：</strong>只换 1 次酒店，广州土耳其航空 ¥14,160/2人 价格已查实、4/5 下午回家吃晚饭。</p>
-          <p><strong>路线 B（米兰+威尼斯+罗马）：</strong>欧洲段全高铁不用折腾安检、深圳直飞能省近 9 小时；但要换 2 次酒店，且必须先查海航 2027 班期有没有开。</p>
+          <p><strong>路线 A（巴萨+罗马）：</strong>只换 1 次酒店，广州土航 ¥14,160/2人 价格稳、4/5 下午回家吃晚饭，但国际转机耗时较长。</p>
+          <p><strong>路线 B（米兰+威尼斯+罗马）：</strong>欧洲段全坐高铁零内陆飞、深圳双直飞 ¥11,896/2人，仅搬 2 次酒店省近 9 小时。</p>
+          <p><strong>路线 C（巴黎+罗马）：</strong>拆买双直飞约 30 小时全场最顺（¥14,999）或土航开口 ¥13,934，只搬 1 次酒店，但双首都连续暴走最费腿。</p>
         </div>
         <div class="decide-card">
-          <h3>📸 拍出来的照片有啥不同？</h3>
-          <p><strong>路线 A：</strong>色彩爆炸的高迪糖果童话风 + 暖阳细沙滩 + 两千年古罗马废墟，冷暖反差极大。</p>
-          <p><strong>路线 B：</strong>哥特纯白尖塔大教堂 + 全世界独一份无车梦幻水城运河 + 古罗马废墟，纯正意式经典拉满。</p>
+          <h3>☀️ 晴雨与出片有啥不同？</h3>
+          <p><strong>路线 A（5 年无雨 74%）：</strong>暖阳高迪童话风 + 沙滩 + 古罗马，全组最晒最暖（年均仅 2.4 天雨）。</p>
+          <p><strong>路线 B（5 年无雨 69%）：</strong>纯白大教堂 + 梦幻水城运河 + 古罗马，威尼斯早晚湿凉撞复活节人多。</p>
+          <p><strong>路线 C（5 年无雨 62%）：</strong>浪漫铁塔卢浮宫 + 古罗马反差强，但巴黎均高 14℃ 且近 5 年有雨概率约 42–45%，雨具必带。</p>
         </div>
         <div class="decide-card">
           <h3>🛂 自己 DIY 办签证有啥区别？</h3>
-          <p><strong>选 A → 广州西班牙签证中心：</strong>约 ¥781/人，需提供近 6 个月银行流水。</p>
-          <p><strong>选 B → 广州意大利签证中心：</strong>约 ¥810/人，<strong>只要近 3 个月流水、不用存款证明</strong>（材料略轻一丢丢）。</p>
+          <p><strong>选 A → 广州西班牙 BLS：</strong>约 ¥781/人，需近 6 个月银行流水。</p>
+          <p><strong>选 B → 广州意大利 VFS：</strong>约 ¥810/人，只要近 3 个月流水、免存款证明。</p>
+          <p><strong>选 C → 广州法国 TLS：</strong>官费+基础服务费约 ¥860–890/人，需 3–6 个月流水且预约须线上预付。</p>
         </div>
       </div>
 
       <details class="drawer" style="margin-top:14px;">
-        <summary><span>❓ 为什么不把巴黎或尼斯放进这两条主线？（附尼斯 5 好 5 差对照）</span><span>点开 ▾</span></summary>
+        <summary><span>❓ 为什么没把南法（尼斯/普罗旺斯）加进三条主线？</span><span>点开 ▾</span></summary>
         <div class="drawer-content">
           <div class="info-chip-box">
             <ul>
-              <li><strong>巴黎：</strong>伴侣已明确“地中海沿岸就行，可以不去巴黎”，且 3 月底平均 14℃ 偏冷易阴雨。</li>
-              <li><strong>尼斯：</strong>3 月底海水仅 14–15℃ 下不了水，海滩全是硬鹅卵石；从广州夜航往返单程耗时经常 20–25 小时太亏；去埃兹小镇公交周日停运正好撞上复活节。等以后挑个 5–9 月暖季单独去南法才最舒服。</li>
+              <li><strong>普罗旺斯：</strong>标志性的薰衣草 6–7 月才开，3 月底–4 月初看不到大片紫色花海。</li>
+              <li><strong>尼斯/蔚蓝海岸：</strong>不图下海游泳前提下，尼斯没有大湾区直飞（中转多耗几小时）、景点密度明显不如巴黎；若更想要 17℃ 暖阳和街头氛围，路线 A 巴塞罗那更顺更省心。等以后挑个 5–9 月暖季单独去南法玩全套才最值。</li>
             </ul>
           </div>
         </div>
       </details>
 
       <div class="cta-row">
-        <span style="font-size:13.5px;color:var(--muted);">💡 看完直接告诉我就行：回复「选 A」或「选 B」，我接着给你们出机酒与签证一步步清单。</span>
+        <span style="font-size:13.5px;color:var(--muted);">💡 看完直接告诉我就行：回复「选 A」、「选 B」或「选 C」，我立刻给你们出对应机酒与签证一步步清单。</span>
         <a class="cta-btn" href="./playbook.html">去看完整买票 &amp; DIY 办签大手册 →</a>
       </div>
     </section>
@@ -1021,10 +1292,12 @@ function openLb(idx, customList) {
   lbIndex = idx >= 0 && idx < lbList.length ? idx : 0;
   showLb();
   lb.classList.add("open");
+  lb.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
 }
 function closeLb() {
   lb.classList.remove("open");
+  lb.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
 }
 
